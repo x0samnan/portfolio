@@ -1,22 +1,27 @@
-import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
 import About from "./components/About";
 import Experience from "./components/Experience";
 import Education from "./components/Education";
 import ResumePage from "./components/ResumePage";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import { Atmosphere } from "./components/Atmosphere";
 
 function App() {
   return (
-    <div className="bg-background min-h-screen">
+    <div className="relative min-h-screen bg-bg text-white selection:bg-accent-dim selection:text-accent">
+      <Atmosphere />
+
       <Navbar />
-      <Hero />
-      <About />
-      <Experience />
-      <Education />
-      <ResumePage />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Education />
+        <ResumePage />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );

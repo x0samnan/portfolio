@@ -2,28 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Global Smooth Scrolling */
+:root {
+  --bg: #050505;
+  --bg-soft: #0a0a0a;
+  --surface: #111111;
+  --surface-hover: #1a1a1a;
+  --accent: #22d3ee;
+  --accent-dim: rgba(34, 211, 238, 0.12);
+  --accent-glow: rgba(34, 211, 238, 0.25);
+  --text: #f5f5f5;
+  --muted: #a3a3a3;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
 html {
-  scroll-behavior: auto; /* Avoids forced smooth scroll which can cause jitter */
-  background-color: #0a0a0a;
-  color: white;
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
   overflow-x: hidden;
 }
 
-/* Custom Scrollbar */
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--accent-dim);
+  color: var(--accent);
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #121212;
+  background: var(--bg-soft);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #4f46e5, #ec4899);
-  border-radius: 10px;
+  background: var(--accent);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ec4899;
+  background: #67e8f9;
+}
+
+@layer components {
+  .container-main {
+    @apply max-w-6xl mx-auto px-6;
+  }
+
+  .section-padding {
+    @apply py-24 md:py-32;
+  }
+
+  .card {
+    @apply bg-surface border border-white/[0.08] rounded-2xl p-6 md:p-8;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:border-accent/30 hover:bg-surface-hover;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-white via-white to-accent bg-clip-text text-transparent;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium
+           bg-white/[0.04] border border-white/[0.08] text-muted
+           transition-colors duration-300 hover:text-white hover:border-accent/30;
+  }
+}
+
+/* Custom cursor active state */
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor-active,
+  .custom-cursor-active * {
+    cursor: auto !important;
+  }
 }

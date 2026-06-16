@@ -1,152 +1,141 @@
-import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, ExternalLink, Heart, Star } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Github, Linkedin, Mail, Heart, ArrowUp } from "lucide-react";
 
-const Footer = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2,
-      },
-    },
-  };
+const socialLinks = [
+  { Icon: Github, href: "https://github.com/x0samnan", label: "GitHub" },
+  { Icon: Linkedin, href: "https://linkedin.com/in/x0samnan", label: "LinkedIn" },
+  { Icon: Mail, href: "mailto:samnan@everlabsglobal.com", label: "Email" },
+];
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: [0.215, 0.61, 0.355, 1],
-      },
-    },
+const siteLinks = [
+  { label: "Home", href: "#" },
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Academics", href: "#academics" },
+  { label: "Resume", href: "#resume" },
+];
+
+export default function Footer() {
+  const currentYear = new Date().getFullYear();
+  const reduced = useReducedMotion();
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
 
   return (
-    <motion.footer 
-      className="relative bg-gradient-to-b from-black to-gray-900 border-t border-white/10 py-8 md:py-12 overflow-hidden"
-    >
-      {/* Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(59,130,246,0.1),transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(147,51,234,0.1),transparent_50%)]" />
-      </div>
+    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-bg-soft">
+      {/* top aurora glow */}
+      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
+      <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[60%] h-32 bg-accent/10 blur-[100px] rounded-full" />
 
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="max-w-6xl mx-auto px-4 md:px-6 relative z-10"
-      >
-        {/* Social Links */}
-        <motion.div 
-          variants={itemVariants} 
-          className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-8 mb-8"
-        >
-          <a 
-            href="https://github.com/x0samnan" 
-            target="_blank" 
-            className="group flex items-center gap-2 w-full sm:w-auto px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 
-                     hover:border-blue-500/30 transition-all duration-300"
-          >
-            <Github className="w-5 h-5 text-blue-400" />
-            <span className="text-gray-300 group-hover:text-white transition-colors">GitHub</span>
-            <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-blue-400 opacity-0 -translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300" />
-          </a>
-          <a 
-            href="https://linkedin.com/in/x0samnan" 
-            target="_blank" 
-            className="group flex items-center gap-2 w-full sm:w-auto px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 
-                     hover:border-purple-500/30 transition-all duration-300"
-          >
-            <Linkedin className="w-5 h-5 text-purple-400" />
-            <span className="text-gray-300 group-hover:text-white transition-colors">LinkedIn</span>
-            <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-purple-400 opacity-0 -translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300" />
-          </a>
-          <a 
-            href="mailto:samnansiddique@yandex.com" 
-            className="group flex items-center gap-2 w-full sm:w-auto px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 
-                     hover:border-pink-500/30 transition-all duration-300"
-          >
-            <Mail className="w-5 h-5 text-pink-400" />
-            <span className="text-gray-300 group-hover:text-white transition-colors">Email</span>
-            <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-pink-400 opacity-0 -translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300" />
-          </a>
-        </motion.div>
+      <div className="container-main relative pt-20 pb-10">
+        {/* watermark */}
+        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[12vw] md:text-[10rem] font-bold text-white/[0.02] whitespace-nowrap select-none">
+          Samnan.
+        </div>
 
-        {/* Star Repo CTA */}
-        <motion.div 
-          variants={itemVariants}
-          className="mb-6 flex justify-center"
-        >
-          <motion.a
-            href="https://github.com/x0samnan/portfolio"
-            target="_blank"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="group relative inline-flex items-center gap-2 px-6 py-2.5 
-                      rounded-full bg-gradient-to-r from-amber-500/10 to-yellow-500/10 
-                      border border-yellow-500/20 hover:border-yellow-500/40
-                      transition-all duration-300"
-          >
-            <Star className="w-5 h-5 text-yellow-400" />
-            <span className="text-gray-300 group-hover:text-yellow-400 transition-colors">
-              Star this repo for support
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8 mb-16">
+          {/* Brand */}
+          <div className="col-span-2 md:col-span-1">
+            <span className="text-2xl font-semibold tracking-tight text-white">
+              Samnan<span className="text-accent">.</span>
             </span>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
-              whileHover={{ opacity: 1, scale: 1 }}
-              className="absolute -top-1 -right-1"
+            <p className="text-sm text-muted mt-3 leading-relaxed max-w-xs">
+              Full-Stack Developer & Problem Solver crafting thoughtful digital
+              experiences.
+            </p>
+          </div>
+
+          {/* Sitemap */}
+          <div>
+            <h4 className="text-sm font-semibold text-white mb-4">Sitemap</h4>
+            <ul className="space-y-3">
+              {siteLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
+                  >
+                    <span className="relative">
+                      {link.label}
+                      <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-accent transition-all duration-300 group-hover:w-full" />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Connect */}
+          <div>
+            <h4 className="text-sm font-semibold text-white mb-4">Connect</h4>
+            <ul className="space-y-3">
+              {socialLinks.map(({ Icon, href, label }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target={href.startsWith("mailto") ? undefined : "_blank"}
+                    rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+                    className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
+                  >
+                    <Icon className="w-4 h-4" />
+                    <span>{label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Back to top / CTA */}
+          <div className="col-span-2 md:col-span-1">
+            <h4 className="text-sm font-semibold text-white mb-4">
+              Start a project
+            </h4>
+            <p className="text-sm text-muted mb-5">
+              Have an idea? Let's turn it into something real.
+            </p>
+            <motion.button
+              onClick={scrollToTop}
+              whileHover={reduced ? {} : { y: -2 }}
+              whileTap={reduced ? {} : { scale: 0.96 }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-sm text-white transition-all duration-300 hover:border-accent/30 hover:bg-accent-dim"
             >
-              <Star className="w-3 h-3 text-yellow-400 animate-pulse" />
-            </motion.div>
-          </motion.a>
-        </motion.div>
+              Back to top
+              <ArrowUp className="w-4 h-4" />
+            </motion.button>
+          </div>
+        </div>
 
-        {/* Made with Love */}
-        <motion.div variants={itemVariants} className="text-center mb-4">
-          <p className="text-gray-300 text-sm flex items-center justify-center gap-2">
-            Made with <Heart className="w-4 h-4 text-red-400 animate-pulse" /> by Samnan
-          </p>
-        </motion.div>
+        {/* Bottom bar */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-8 border-t border-white/[0.08]">
+          {/* Social icons */}
+          <div className="flex items-center gap-3">
+            {socialLinks.map(({ Icon, href, label }) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith("mailto") ? undefined : "_blank"}
+                rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+                aria-label={label}
+                className="p-2.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-muted transition-all duration-300 hover:text-white hover:border-accent/30 hover:bg-accent-dim"
+              >
+                <Icon className="w-4 h-4" />
+              </a>
+            ))}
+          </div>
 
-        {/* Copyright */}
-        <motion.div variants={itemVariants} className="text-center">
-          <p className="text-gray-400 text-sm">
-            © {new Date().getFullYear()} Samnan Siddique. All Rights Reserved.
-          </p>
-        </motion.div>
-      </motion.div>
-
-      {/* Enhanced Decorative Elements */}
-      {[...Array(15)].map((_, i) => (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ 
-            opacity: [0, 1, 0],
-            scale: [0.5, 1, 0.5],
-          }}
-          transition={{
-            duration: 2 + Math.random() * 2,
-            repeat: Infinity,
-            delay: Math.random() * 2,
-            ease: "easeInOut",
-          }}
-          className="absolute w-1 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full hidden md:block"
-          style={{
-            top: `${Math.random() * 100}%`,
-            left: `${Math.random() * 100}%`,
-            filter: 'blur(1px)',
-          }}
-        />
-      ))}
-    </motion.footer>
+          {/* Copyright */}
+          <div className="text-center md:text-right text-sm text-muted">
+            <p className="flex items-center justify-center md:justify-end gap-1.5">
+              Made with <Heart className="w-3.5 h-3.5 text-accent" /> by Samnan
+            </p>
+            <p className="text-muted-dark mt-1">
+              © {currentYear} Samnan Siddique. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
-};
-
-export default Footer;
+}

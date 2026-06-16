@@ -1,87 +1,137 @@
-import { useState } from 'react';
-import { Download, EyeOff, FileText } from 'lucide-react';
+import { useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { Download, Eye, EyeOff, FileText } from "lucide-react";
+import { SpotlightCard } from "./SpotlightCard";
+import { ResumePreview } from "./ResumePreview";
 
-const ResumePage = () => {
-  const [isBlurred, setIsBlurred] = useState(true);
+export default function ResumePage() {
+  const [showPreview, setShowPreview] = useState(true);
+  const reduced = useReducedMotion();
+
+  const pdfUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 
   const handleDownload = () => {
-    window.open('/resume.pdf', '_blank');
+    window.open(pdfUrl, "_blank");
+  };
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1, delayChildren: 0.1 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 24 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    },
   };
 
   return (
-    <section 
-      id="resume" 
-      className="min-h-screen bg-[#030014] text-white flex items-center justify-center px-4 py-16 relative overflow-hidden"
-    >
-      {/* Background Gradients */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(59,130,246,0.08),transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_70%,rgba(147,51,234,0.08),transparent_50%)]" />
-      </div>
+    <section id="resume" className="section-padding relative overflow-hidden">
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        className="container-main"
+      >
+        {/* Section Header */}
+        <motion.div variants={itemVariants} className="max-w-2xl mb-16 md:mb-20">
+          <span className="text-xs font-medium uppercase tracking-widest text-accent mb-4 block">
+            Resume
+          </span>
+          <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-white mb-6">
+            A concise overview of{" "}
+            <span className="text-gradient">my journey</span>.
+          </h2>
+          <div className="h-px w-24 bg-gradient-to-r from-accent/80 to-transparent" />
+        </motion.div>
 
-      <div className="relative z-10 max-w-4xl w-full bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 
-                      backdrop-blur-lg border border-white/10 rounded-2xl p-8 shadow-2xl shadow-purple-500/20">
-        <div className="flex justify-between items-center mb-8">
-          <h2 className="text-4xl font-bold bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 
-                         text-transparent bg-clip-text">My Resume</h2>
-          
-          <div className="flex space-x-4">
-            <button 
-              onClick={() => setIsBlurred(!isBlurred)}
-              className="group relative p-3 rounded-full 
-                         bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10
-                         hover:bg-white/10 border border-white/10 transition-all duration-300
-                         hover:border-white/20 shadow-lg shadow-purple-500/5"
-            >
-              {isBlurred ? (
-                <EyeOff className="w-6 h-6 text-blue-400 group-hover:text-blue-300" />
-              ) : (
-                <FileText className="w-6 h-6 text-purple-400 group-hover:text-purple-300" />
-              )}
-            </button>
-            
-            <button 
-              onClick={handleDownload}
-              className="group relative p-3 rounded-full 
-                         bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10
-                         hover:bg-white/10 border border-white/10 transition-all duration-300
-                         hover:border-white/20 shadow-lg shadow-purple-500/5"
-            >
-              <Download className="w-6 h-6 text-pink-400 group-hover:text-pink-300" />
-            </button>
-          </div>
-        </div>
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
+          {/* Info Card */}
+          <motion.div variants={itemVariants} className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <SpotlightCard className="p-6 md:p-8">
+                <div className="w-14 h-14 rounded-2xl bg-accent-dim border border-accent/10 flex items-center justify-center mb-8">
+                  <FileText className="w-7 h-7 text-accent" />
+                </div>
 
-        <div 
-          className={`w-full h-[1125px] bg-white/5 rounded-xl overflow-hidden relative 
-                      ${isBlurred ? 'backdrop-blur-xl' : 'backdrop-blur-none'}`}
-        >
-          {/* Embed Resume Image */}
-          <img 
-            src="/resume.jpg"  
-            className={`w-full h-auto ${isBlurred ? 'filter blur-lg' : ''}`} 
-            alt="Resume" 
-          />
-
-
-          {isBlurred && (
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center">
-                <p className="text-2xl font-semibold mb-4 
-                              bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 
-                              text-transparent bg-clip-text">
-                  Resume Preview Blurred
+                <h3 className="text-2xl font-semibold text-white mb-3">
+                  Download my resume
+                </h3>
+                <p className="text-muted text-sm leading-relaxed mb-8">
+                  Grab the PDF version for a complete summary of my skills,
+                  experience, and education.
                 </p>
-                <p className="text-gray-400 mb-6">
-                  Click the eye icon to reveal or download
-                </p>
-              </div>
+
+                <div className="flex flex-col gap-3">
+                  <motion.button
+                    onClick={handleDownload}
+                    whileHover={reduced ? {} : { scale: 1.02 }}
+                    whileTap={reduced ? {} : { scale: 0.98 }}
+                    className="group inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-accent text-bg font-semibold text-sm transition-all duration-300 hover:shadow-glow"
+                  >
+                    <Download className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
+                    Download PDF
+                  </motion.button>
+
+                  <motion.button
+                    onClick={() => setShowPreview(!showPreview)}
+                    whileHover={reduced ? {} : { scale: 1.02 }}
+                    whileTap={reduced ? {} : { scale: 0.98 }}
+                    className="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-white/[0.04] border border-white/[0.08] text-sm font-medium text-white transition-all duration-300 hover:bg-white/[0.08] hover:border-white/15"
+                  >
+                    {showPreview ? (
+                      <>
+                        <EyeOff className="w-4 h-4" />
+                        Hide Preview
+                      </>
+                    ) : (
+                      <>
+                        <Eye className="w-4 h-4" />
+                        Preview Resume
+                      </>
+                    )}
+                  </motion.button>
+                </div>
+              </SpotlightCard>
             </div>
-          )}
+          </motion.div>
+
+          {/* Preview */}
+          <motion.div variants={itemVariants} className="lg:col-span-8">
+            <AnimatePresence mode="wait">
+              {showPreview ? (
+                <motion.div
+                  key="preview"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <ResumePreview url={pdfUrl} />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="hidden"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="flex items-center justify-center rounded-2xl bg-bg/70 backdrop-blur-md border border-white/[0.08] h-[400px]"
+                >
+                  <p className="text-sm text-muted">Preview hidden</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
-};
-
-export default ResumePage;
+}
