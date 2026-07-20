@@ -7,9 +7,10 @@ const MAGNETIC_ELEMENT_STRENGTH = 0.25;
 const CURSOR_MAGNETIC_RADIUS = 90;
 const CURSOR_MAGNETIC_STRENGTH = 0.35;
 const INTERACTIVE_SELECTOR =
-  'a, button, [role="button"], input, textarea, .magnetic, [data-magnetic]';
+  'a, button, [role="button"], input, textarea, .magnetic, [data-magnetic], [data-cursor]';
 
 const CURSOR_SPRING = { stiffness: 500, damping: 28, mass: 0.5 };
+const TRAIL_SPRING = { stiffness: 120, damping: 18, mass: 0.7 };
 const HOVER_SPRING = { type: "spring" as const, stiffness: 400, damping: 20 };
 const RING_SPRING = { type: "spring" as const, stiffness: 250, damping: 22 };
 
@@ -24,6 +25,9 @@ export const CustomCursor = memo(function CustomCursor() {
   const cursorY = useMotionValue(0);
   const springX = useSpring(cursorX, CURSOR_SPRING);
   const springY = useSpring(cursorY, CURSOR_SPRING);
+  // Subtle trailing dot that lags behind the main cursor.
+  const trailX = useSpring(cursorX, TRAIL_SPRING);
+  const trailY = useSpring(cursorY, TRAIL_SPRING);
 
   const magneticTarget = useRef<HTMLElement | null>(null);
   const hoverTarget = useRef<HTMLElement | null>(null);
@@ -151,12 +155,27 @@ export const CustomCursor = memo(function CustomCursor() {
         style={{ x: springX, y: springY }}
       >
         <motion.div
-          className="-translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-accent shadow-[0_0_12px_rgba(34,211,238,0.6)]"
+          className="-translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-accent shadow-[0_0_12px_rgba(232,161,92,0.55)]"
           animate={{
             scale: hovered ? 2.2 : 1,
             opacity: clicking ? 0.7 : 1,
           }}
           transition={HOVER_SPRING}
+        />
+      </motion.div>
+
+      {/* Trailing dot — lags behind with a looser spring */}
+      <motion.div
+        className="fixed top-0 left-0 z-[98] pointer-events-none will-change-transform"
+        style={{ x: trailX, y: trailY }}
+      >
+        <motion.div
+          className="-translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-accent/50"
+          animate={{
+            scale: hovered ? 0.6 : 1,
+            opacity: hovered ? 0.4 : 0.8,
+          }}
+          transition={RING_SPRING}
         />
       </motion.div>
 

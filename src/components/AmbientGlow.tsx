@@ -23,11 +23,11 @@ export const AmbientGlow = memo(function AmbientGlow({
       />
       <div
         className={[
-          "absolute top-[40%] left-[60%] w-[30vw] h-[30vw] rounded-full bg-cyan-400/[0.03] blur-[100px] will-change-transform",
+          "absolute top-[40%] left-[60%] w-[30vw] h-[30vw] rounded-full bg-accent-soft/[0.035] blur-[100px] will-change-transform",
           reducedMotion ? "" : "animate-orb-3",
         ].join(" ")}
       />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#050505_85%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#0c0a09_85%)]" />
     </div>
   );
 });

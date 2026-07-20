@@ -7,26 +7,36 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Warm near-black charcoal (stone-950 family)
         bg: {
-          DEFAULT: '#050505',
-          soft: '#0a0a0a',
+          DEFAULT: '#0c0a09',
+          soft: '#14110e',
         },
         surface: {
-          DEFAULT: '#111111',
-          hover: '#1a1a1a',
+          DEFAULT: '#1a1612',
+          hover: '#241e18',
         },
+        // Warm amber / copper accent
         accent: {
-          DEFAULT: '#22d3ee',
-          dim: 'rgba(34, 211, 238, 0.12)',
-          glow: 'rgba(34, 211, 238, 0.25)',
+          DEFAULT: '#e8a15c',
+          soft: '#d4a373',
+          dim: 'rgba(232, 161, 92, 0.12)',
+          glow: 'rgba(232, 161, 92, 0.28)',
+        },
+        // Warm off-white text + muted
+        cream: {
+          DEFAULT: '#f5f1ea',
+          dim: '#c9c1b4',
         },
         muted: {
-          DEFAULT: '#a3a3a3',
-          dark: '#737373',
+          DEFAULT: '#a39889',
+          dark: '#6f6759',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Fraunces', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       animation: {
         'gradient-x': 'gradient-x 12s ease infinite',
@@ -34,6 +44,10 @@ export default {
         'orb-1': 'orb-1 22s ease-in-out infinite alternate',
         'orb-2': 'orb-2 26s ease-in-out infinite alternate',
         'orb-3': 'orb-3 18s ease-in-out infinite alternate',
+        // Motion shell additions (marquee / grain)
+        'marquee': 'marquee var(--marquee-duration, 30s) linear infinite',
+        'marquee-reverse': 'marquee-reverse var(--marquee-duration, 30s) linear infinite',
+        'grain': 'grain 8s steps(10) infinite',
       },
       keyframes: {
         'gradient-x': {
@@ -56,10 +70,30 @@ export default {
           '0%': { transform: 'translate(0, 0) scale(1)' },
           '100%': { transform: 'translate(-12%, 6%) scale(0.95)' },
         },
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
+        'marquee-reverse': {
+          from: { transform: 'translateX(-50%)' },
+          to: { transform: 'translateX(0)' },
+        },
+        grain: {
+          '0%, 100%': { transform: 'translate(0, 0)' },
+          '10%': { transform: 'translate(-5%, -10%)' },
+          '20%': { transform: 'translate(-15%, 5%)' },
+          '30%': { transform: 'translate(7%, -25%)' },
+          '40%': { transform: 'translate(-5%, 25%)' },
+          '50%': { transform: 'translate(-15%, 10%)' },
+          '60%': { transform: 'translate(15%, 0%)' },
+          '70%': { transform: 'translate(0%, 15%)' },
+          '80%': { transform: 'translate(3%, 35%)' },
+          '90%': { transform: 'translate(-10%, 10%)' },
+        },
       },
       boxShadow: {
-        'glow': '0 0 24px -4px rgba(34, 211, 238, 0.25)',
-        'glow-sm': '0 0 12px -2px rgba(34, 211, 238, 0.2)',
+        'glow': '0 0 24px -4px rgba(232, 161, 92, 0.28)',
+        'glow-sm': '0 0 12px -2px rgba(232, 161, 92, 0.2)',
       },
     },
   },

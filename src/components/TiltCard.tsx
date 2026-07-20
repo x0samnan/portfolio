@@ -6,25 +6,37 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { useRef, type ReactNode } from "react";
+import { usePointerCoarse } from "../hooks/usePointerCoarse";
 
 interface TiltCardProps {
   children: ReactNode;
   className?: string;
+  /** Max tilt in degrees at the card edges. Default 9. */
+  maxTilt?: number;
+  /** Render the pointer-tracking glare overlay. Default true. */
+  glare?: boolean;
 }
 
-export function TiltCard({ children, className = "" }: TiltCardProps) {
+export function TiltCard({
+  children,
+  className = "",
+  maxTilt = 9,
+  glare = true,
+}: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  const coarse = usePointerCoarse();
+  const disabled = reduced || coarse;
 
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);
 
-  const springConfig = { damping: 25, stiffness: 220 };
+  const springConfig = { damping: 24, stiffness: 200, mass: 0.5 };
   const sx = useSpring(x, springConfig);
   const sy = useSpring(y, springConfig);
 
-  const rotateX = useTransform(sy, [0, 1], [9, -9]);
-  const rotateY = useTransform(sx, [0, 1], [-9, 9]);
+  const rotateX = useTransform(sy, [0, 1], [maxTilt, -maxTilt]);
+  const rotateY = useTransform(sx, [0, 1], [-maxTilt, maxTilt]);
   const glareOpacity = useTransform(
     [sx, sy],
     ([latestX, latestY]) => {
@@ -35,7 +47,7 @@ export function TiltCard({ children, className = "" }: TiltCardProps) {
   );
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current || reduced) return;
+    if (!ref.current || disabled) return;
     const rect = ref.current.getBoundingClientRect();
     x.set((e.clientX - rect.left) / rect.width);
     y.set((e.clientY - rect.top) / rect.height);
@@ -53,14 +65,14 @@ export function TiltCard({ children, className = "" }: TiltCardProps) {
         onMouseMove={handleMove}
         onMouseLeave={reset}
         style={{
-          rotateX: reduced ? 0 : rotateX,
-          rotateY: reduced ? 0 : rotateY,
+          rotateX: disabled ? 0 : rotateX,
+          rotateY: disabled ? 0 : rotateY,
           transformStyle: "preserve-3d",
         }}
         className="relative h-full"
       >
         {children}
-        {!reduced && (
+        {!disabled && glare && (
           <motion.div
             className="pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-tr from-white/20 to-transparent"
             style={{ opacity: glareOpacity }}

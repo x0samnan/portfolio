@@ -1,6 +1,16 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { MapPin, Calendar, Award, GraduationCap, ArrowUpRight } from "lucide-react";
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { motion, type Variants } from "framer-motion";
+import { MapPin, Calendar, Award, GraduationCap } from "lucide-react";
+import { useReducedMotion } from "../hooks/useReducedMotion";
+import { usePointerCoarse } from "../hooks/usePointerCoarse";
+import { TiltCard } from "./TiltCard";
 import { SpotlightCard } from "./SpotlightCard";
+import { SectionHeading } from "./sections/SectionHeading";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const educations = [
   {
@@ -39,146 +49,299 @@ const educations = [
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
+/** Staggered masked-line reveal for honors / coursework items. */
+const listVariants: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.09, delayChildren: 0.25 } },
+};
+
+const lineVariants: Variants = {
+  hidden: { y: "120%" },
   visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+    y: "0%",
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 28 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+/**
+ * Decorative theme piece: an animated gradient ring with a graduation cap
+ * orbiting it, drifting gently. Purely ornamental.
+ */
+function OrbitBadge({ reduced }: { reduced: boolean }) {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute -top-6 right-0 hidden lg:block w-44 h-44 select-none"
+    >
+      {/* Base ring */}
+      <div className="absolute inset-4 rounded-full border border-accent/15" />
+
+      {/* Counter-rotating dashed ring */}
+      <motion.div
+        className="absolute inset-1 rounded-full border border-dashed border-accent/10"
+        animate={reduced ? undefined : { rotate: -360 }}
+        transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+      />
+
+      {/* Rotating conic-gradient arc, masked into a ring */}
+      <motion.div
+        className="absolute inset-4 rounded-full"
+        style={{
+          background:
+            "conic-gradient(from 0deg, transparent 0deg, rgba(232,161,92,0.65) 70deg, transparent 140deg)",
+          maskImage:
+            "radial-gradient(farthest-side, transparent calc(100% - 2.5px), black calc(100% - 1.5px))",
+          WebkitMaskImage:
+            "radial-gradient(farthest-side, transparent calc(100% - 2.5px), black calc(100% - 1.5px))",
+        }}
+        animate={reduced ? undefined : { rotate: 360 }}
+        transition={{ duration: 7, repeat: Infinity, ease: "linear" }}
+      />
+
+      {/* Floating center emblem */}
+      <motion.div
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-surface border border-accent/20 flex items-center justify-center shadow-glow"
+        animate={reduced ? undefined : { y: [0, -6, 0] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <GraduationCap className="w-5 h-5 text-accent" />
+      </motion.div>
+
+      {/* Orbiting satellite icon */}
+      <motion.div
+        className="absolute inset-4"
+        animate={reduced ? undefined : { rotate: 360 }}
+        transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+      >
+        <motion.div
+          className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-bg-soft border border-accent/30 flex items-center justify-center"
+          animate={reduced ? undefined : { rotate: -360 }}
+          transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+        >
+          <Award className="w-3.5 h-3.5 text-accent" />
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+}
 
 export default function Education() {
   const reduced = useReducedMotion();
+  const coarse = usePointerCoarse();
+  const containerRef = useRef<HTMLElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+
+  const tiltEnabled = !reduced && !coarse;
+
+  useGSAP(
+    () => {
+      if (reduced) return;
+      if (!progressRef.current || !containerRef.current) return;
+
+      // Progress line draws down the timeline as you scroll through it.
+      gsap.fromTo(
+        progressRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top 60%",
+            end: "bottom 70%",
+            scrub: true,
+          },
+          transformOrigin: "top center",
+        }
+      );
+    },
+    { scope: containerRef, dependencies: [reduced] }
+  );
 
   return (
-    <section id="academics" className="section-padding relative overflow-hidden">
-      {/* subtle background grid */}
+    <section
+      ref={containerRef}
+      id="academics"
+      className="section-padding relative overflow-hidden"
+    >
+      {/* subtle warm dot grid */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.03]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(34,211,238,1) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,1) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
+            "radial-gradient(circle, rgba(232,161,92,1) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
         }}
       />
 
+      {/* Drifting ambient glow */}
       <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        className="container-main relative"
-      >
-        {/* Section Header */}
-        <motion.div variants={itemVariants} className="max-w-2xl mb-16 md:mb-20">
-          <span className="text-xs font-medium uppercase tracking-widest text-accent mb-4 block">
-            Academics
-          </span>
-          <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-white mb-6">
-            A path shaped by{" "}
-            <span className="text-gradient">curiosity</span> and discipline.
-          </h2>
-          <div className="h-px w-24 bg-gradient-to-r from-accent/80 to-transparent" />
-        </motion.div>
+        className="absolute top-1/4 left-0 w-[30%] h-[45%] rounded-full bg-accent/5 blur-[130px] pointer-events-none"
+        animate={reduced ? undefined : { x: [0, 40, 0], y: [0, 30, 0] }}
+        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+      />
 
-        {/* Bento / Masonry Grid */}
-        <div className="grid md:grid-cols-3 gap-5 auto-rows-min">
-          {educations.map((edu, index) => {
-            const isFeatured = index === 0;
-            return (
+      <div className="container-main relative">
+        <OrbitBadge reduced={reduced} />
+
+        <SectionHeading
+          kicker="Academics"
+          title={
+            <>
+              A path shaped by <span className="text-gradient">curiosity</span>{" "}
+              and discipline.
+            </>
+          }
+        />
+
+        {/* Timeline */}
+        <div className="relative max-w-3xl mx-auto">
+          {/* Base line */}
+          <div className="absolute left-[7px] top-2 bottom-2 w-px bg-white/10" />
+
+          {/* Animated progress line */}
+          <div
+            ref={progressRef}
+            className={`absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-accent via-accent/70 to-accent/20 ${
+              reduced ? "" : "scale-y-0"
+            }`}
+            style={{ transformOrigin: "top center" }}
+          />
+
+          {educations.map((edu, index) => (
+            <div
+              key={edu.institution}
+              className="relative pl-12 mb-10 last:mb-0"
+              style={{ perspective: 1200 }}
+            >
+              {/* Node — gently floats in place */}
               <motion.div
-                key={edu.institution}
-                variants={itemVariants}
-                className={isFeatured ? "md:col-span-2 md:row-span-2" : ""}
+                className="absolute left-0 top-8 w-[15px] h-[15px] rounded-full border-2 border-accent bg-bg shadow-glow z-10"
+                animate={reduced ? undefined : { y: [0, -4, 0] }}
+                transition={{
+                  duration: 3.2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: index * 0.6,
+                }}
+              />
+
+              {/* Depth entrance: flips up from below with perspective */}
+              <motion.div
+                initial={
+                  reduced
+                    ? false
+                    : { opacity: 0, y: 90, rotateX: -28, z: -140 }
+                }
+                whileInView={{ opacity: 1, y: 0, rotateX: 0, z: 0 }}
+                viewport={{ once: true, margin: "-70px" }}
+                transition={{
+                  duration: 0.9,
+                  delay: index * 0.12,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                style={{ transformStyle: "preserve-3d" }}
               >
-                <SpotlightCard
-                  className={`h-full flex flex-col ${
-                    isFeatured ? "p-7 md:p-10" : "p-6 md:p-8"
-                  }`}
-                >
-                  {/* large index watermark */}
-                  <span
-                    className={`pointer-events-none absolute right-4 top-2 font-semibold text-white/[0.03] select-none ${
-                      isFeatured ? "text-[8rem] md:text-[10rem]" : "text-[6rem]"
-                    }`}
-                    aria-hidden
-                  >
-                    0{index + 1}
-                  </span>
-
-                  <div className="relative z-10 flex flex-col h-full">
-                    <div className="flex items-start justify-between gap-4 mb-6">
-                      <div
-                        className={`rounded-xl bg-accent-dim border border-accent/10 flex items-center justify-center ${
-                          isFeatured ? "w-12 h-12" : "w-10 h-10"
-                        }`}
-                      >
-                        <GraduationCap
-                          className={`text-accent ${isFeatured ? "w-6 h-6" : "w-5 h-5"}`}
-                        />
-                      </div>
-                      <motion.div
-                        className="p-2 rounded-full border border-white/[0.08] text-muted"
-                        whileHover={reduced ? {} : { scale: 1.1, borderColor: "rgba(34,211,238,0.3)" }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <ArrowUpRight className="w-4 h-4" />
-                      </motion.div>
-                    </div>
-
-                    <h3
-                      className={`font-semibold text-white mb-2 ${
-                        isFeatured ? "text-2xl md:text-3xl" : "text-lg"
-                      }`}
-                    >
-                      {edu.degree}
-                    </h3>
-
-                    <p className="text-sm text-muted mb-5">{edu.institution}</p>
-
-                    <div className="flex flex-wrap items-center gap-3 text-sm text-muted mb-5">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">
-                        <MapPin className="w-3.5 h-3.5" />
-                        {edu.location}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">
-                        <Calendar className="w-3.5 h-3.5" />
-                        {edu.period}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-sm text-white mb-5">
-                      <Award className="w-4 h-4 text-accent" />
-                      <span>{edu.gpa}</span>
-                    </div>
-
-                    <ul className="space-y-3 mt-auto">
-                      {edu.highlights.map((highlight) => (
-                        <li
-                          key={highlight}
-                          className="flex items-start gap-3 text-sm text-muted"
-                        >
-                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
-                          {highlight}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </SpotlightCard>
+                {tiltEnabled ? (
+                  <TiltCard className="rounded-2xl overflow-hidden">
+                    <EducationCard edu={edu} index={index} reduced={reduced} />
+                  </TiltCard>
+                ) : (
+                  <EducationCard edu={edu} index={index} reduced={reduced} />
+                )}
               </motion.div>
-            );
-          })}
+            </div>
+          ))}
         </div>
-      </motion.div>
+      </div>
     </section>
+  );
+}
+
+interface EducationCardProps {
+  edu: (typeof educations)[number];
+  index: number;
+  reduced: boolean;
+}
+
+function EducationCard({ edu, index, reduced }: EducationCardProps) {
+  return (
+    <SpotlightCard className="p-6 md:p-8 [transform-style:preserve-3d]">
+      <div className="relative z-10 [transform:translateZ(24px)]">
+        <div className="flex items-start justify-between gap-4 mb-5">
+          {/* Floating icon badge */}
+          <motion.div
+            className="w-11 h-11 rounded-xl bg-accent-dim border border-accent/10 flex items-center justify-center [transform:translateZ(16px)]"
+            animate={reduced ? undefined : { y: [0, -3, 0] }}
+            transition={{
+              duration: 3.6,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: index * 0.5,
+            }}
+          >
+            <GraduationCap className="w-5 h-5 text-accent" />
+          </motion.div>
+          <span className="text-5xl font-bold text-white/[0.04] select-none leading-none [transform:translateZ(10px)]">
+            0{index + 1}
+          </span>
+        </div>
+
+        <h3 className="text-xl md:text-2xl font-semibold text-white mb-1.5">
+          {edu.degree}
+        </h3>
+        <p className="text-sm text-muted mb-5">{edu.institution}</p>
+
+        <div className="flex flex-wrap items-center gap-3 text-sm text-muted mb-5">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">
+            <MapPin className="w-3.5 h-3.5" />
+            {edu.location}
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">
+            <Calendar className="w-3.5 h-3.5" />
+            {edu.period}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 text-sm text-white mb-5">
+          <Award className="w-4 h-4 text-accent" />
+          <span>{edu.gpa}</span>
+        </div>
+
+        {reduced ? (
+          <ul className="space-y-3">
+            {edu.highlights.map((highlight) => (
+              <li
+                key={highlight}
+                className="flex items-start gap-3 text-sm text-muted"
+              >
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                {highlight}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <motion.ul
+            className="space-y-3"
+            variants={listVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-40px" }}
+          >
+            {edu.highlights.map((highlight) => (
+              <li key={highlight} className="overflow-hidden">
+                <motion.span
+                  variants={lineVariants}
+                  className="flex items-start gap-3 text-sm text-muted will-change-transform"
+                >
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  {highlight}
+                </motion.span>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </div>
+    </SpotlightCard>
   );
 }

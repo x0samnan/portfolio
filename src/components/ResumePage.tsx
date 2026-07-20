@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Download, Eye, EyeOff, FileText } from "lucide-react";
 import { SpotlightCard } from "./SpotlightCard";
 import { ResumePreview } from "./ResumePreview";
+import MagneticButton from "./MagneticButton";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 export default function ResumePage() {
   const [showPreview, setShowPreview] = useState(true);
@@ -70,15 +72,22 @@ export default function ResumePage() {
                 </p>
 
                 <div className="flex flex-col gap-3">
-                  <motion.button
+                  {/* Magnetic download button with shine sweep */}
+                  <MagneticButton
                     onClick={handleDownload}
-                    whileHover={reduced ? {} : { scale: 1.02 }}
-                    whileTap={reduced ? {} : { scale: 0.98 }}
-                    className="group inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-accent text-bg font-semibold text-sm transition-all duration-300 hover:shadow-glow"
+                    strength={0.3}
+                    ariaLabel="Download resume PDF"
+                    className="w-full"
                   >
-                    <Download className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
-                    Download PDF
-                  </motion.button>
+                    <span className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-accent px-5 py-3 text-sm font-semibold text-bg transition-shadow duration-300 hover:shadow-glow active:scale-[0.98]">
+                      <span
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                      />
+                      <Download className="relative w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
+                      <span className="relative">Download PDF</span>
+                    </span>
+                  </MagneticButton>
 
                   <motion.button
                     onClick={() => setShowPreview(!showPreview)}

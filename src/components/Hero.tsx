@@ -1,12 +1,16 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { Github, Linkedin, Mail, ArrowDown, Code2 } from "lucide-react";
 import HeroScene from "./HeroScene";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 interface KineticHeadingProps {
   text: string;
   className?: string;
   baseDelay?: number;
   reduced?: boolean;
+  /** Word indices styled with the warm gradient treatment. */
+  accentWords?: number[];
 }
 
 const KineticHeading = ({
@@ -14,6 +18,7 @@ const KineticHeading = ({
   className = "",
   baseDelay = 0.3,
   reduced = false,
+  accentWords = [],
 }: KineticHeadingProps) => {
   const words = text.split(" ");
 
@@ -25,12 +30,14 @@ const KineticHeading = ({
       {words.map((word, wordIndex) => (
         <span
           key={wordIndex}
-          className="inline-block overflow-hidden mr-[0.22em] last:mr-0"
+          className="inline-block overflow-hidden mr-[0.22em] last:mr-0 pb-[0.08em] -mb-[0.08em]"
         >
           {word.split("").map((char, charIndex) => (
             <motion.span
               key={charIndex}
-              className="inline-block origin-bottom"
+              className={`inline-block origin-bottom ${
+                accentWords.includes(wordIndex) ? "text-gradient" : ""
+              }`}
               initial={
                 reduced
                   ? { opacity: 0, y: 12 }
@@ -54,7 +61,19 @@ const KineticHeading = ({
 };
 
 const Hero = () => {
-  const reduced = useReducedMotion() || false;
+  const reduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Scroll-linked parallax: content lifts/fades/scales out as the hero exits.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -110]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const contentScale = useTransform(scrollYProgress, [0, 1], [1, reduced ? 1 : 0.95]);
+  const sceneY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -50]);
+  const cueOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
 
   const socialLinks = [
     { Icon: Github, href: "https://github.com/x0samnan", label: "GitHub" },
@@ -92,6 +111,7 @@ const Hero = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       className="relative min-h-screen flex items-center overflow-hidden px-6 pt-20"
     >
@@ -102,20 +122,26 @@ const Hero = () => {
           style={{
             backgroundSize: "48px 48px",
             backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+              "linear-gradient(to right, rgba(245,241,234,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,241,234,0.03) 1px, transparent 1px)",
             maskImage:
               "radial-gradient(circle at center, black 0%, transparent 75%)",
             WebkitMaskImage:
               "radial-gradient(circle at center, black 0%, transparent 75%)",
           }}
         />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(34,211,238,0.06),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(232,161,92,0.05),transparent_50%)]" />
       </div>
 
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
+        style={{
+          y: contentY,
+          opacity: contentOpacity,
+          scale: contentScale,
+          transformOrigin: "center top",
+        }}
         className="container-main w-full"
       >
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
@@ -123,8 +149,8 @@ const Hero = () => {
           <div className="order-2 lg:order-1 text-center lg:text-left">
             {/* Monogram */}
             <motion.div variants={itemVariants} className="mb-8">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-surface border border-white/[0.08] shadow-glow-sm">
-                <span className="text-2xl font-bold text-white">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-surface border border-cream/[0.08] shadow-glow-sm">
+                <span className="text-2xl font-bold font-display text-cream">
                   S<span className="text-accent">.</span>
                 </span>
               </div>
@@ -132,7 +158,7 @@ const Hero = () => {
 
             {/* Eyebrow */}
             <motion.div variants={itemVariants} className="mb-6">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent-dim border border-accent/10 text-xs font-medium uppercase tracking-widest text-accent">
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent-dim border border-accent/10 text-xs font-mono uppercase tracking-widest text-accent">
                 <Code2 className="w-3.5 h-3.5" />
                 Full-Stack Developer
               </span>
@@ -141,9 +167,10 @@ const Hero = () => {
             {/* Name */}
             <KineticHeading
               text="Samnan Siddique"
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.2rem] font-semibold tracking-tight text-white mb-6 leading-[1.05]"
+              className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5.2rem] font-semibold tracking-tight text-cream mb-6 leading-[1.05]"
               baseDelay={0.35}
               reduced={reduced}
+              accentWords={[1]}
             />
 
             {/* Tagline */}
@@ -152,7 +179,7 @@ const Hero = () => {
               className="max-w-xl mx-auto lg:mx-0 text-lg md:text-xl text-muted leading-relaxed mb-10"
             >
               Co-Founder of{" "}
-              <span className="text-white font-medium">Everlabs Global</span>.
+              <span className="text-cream font-medium">Everlabs Global</span>.
               I help fashion founders turn abstract concepts into concrete
               realities — through engineering, automation, and cinematic
               creative direction.
@@ -173,7 +200,7 @@ const Hero = () => {
                     duration: 0.4,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group relative px-3.5 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-medium rounded-full bg-white/[0.04] border border-white/[0.08] text-muted overflow-hidden transition-colors duration-300 hover:text-white hover:border-accent/40"
+                  className="group relative px-3.5 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-medium rounded-full bg-cream/[0.04] border border-cream/[0.08] text-muted overflow-hidden transition-colors duration-300 hover:text-cream hover:border-accent/40"
                 >
                   <span className="relative z-10">{tech}</span>
                   <span className="absolute inset-0 bg-accent-dim opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -195,7 +222,7 @@ const Hero = () => {
               </a>
               <a
                 href="#experience"
-                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-sm font-medium text-white transition-all duration-300 hover:bg-white/[0.08] hover:border-white/15"
+                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-cream/[0.04] border border-cream/[0.08] text-sm font-medium text-cream transition-all duration-300 hover:bg-cream/[0.08] hover:border-cream/15"
               >
                 View Work
                 <ArrowDown className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
@@ -214,7 +241,7 @@ const Hero = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="group relative p-3 rounded-full bg-white/[0.04] border border-white/[0.08] text-muted transition-all duration-300 hover:text-white hover:border-accent/40 hover:bg-accent-dim"
+                  className="group relative p-3 rounded-full bg-cream/[0.04] border border-cream/[0.08] text-muted transition-all duration-300 hover:text-cream hover:border-accent/40 hover:bg-accent-dim"
                 >
                   <Icon className="w-5 h-5" />
                   <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs text-muted opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
@@ -228,27 +255,43 @@ const Hero = () => {
           {/* Right: 3D hero element */}
           <motion.div
             variants={itemVariants}
-            className="order-1 lg:order-2 h-[340px] sm:h-[420px] lg:h-[580px] w-full"
+            style={{ y: sceneY }}
+            className="order-1 lg:order-2 relative h-[340px] sm:h-[420px] lg:h-[580px] w-full"
           >
+            {/* Warm halo behind the scene */}
+            <div
+              aria-hidden
+              className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(232,161,92,0.12),transparent_60%)] blur-2xl"
+            />
             <HeroScene reducedMotion={reduced} />
           </motion.div>
         </div>
       </motion.div>
 
-      {/* Scroll indicator */}
+      {/* Scroll cue */}
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.4, duration: 0.6 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2"
+        style={{ opacity: cueOpacity }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2"
       >
-        <motion.div
-          animate={reduced ? undefined : { y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="w-6 h-10 rounded-full border border-white/15 flex items-start justify-center p-2"
+        <motion.a
+          href="#about"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.6, duration: 0.6 }}
+          className="flex flex-col items-center gap-3 group"
+          aria-label="Scroll to explore"
         >
-          <motion.div className="w-1 h-2 rounded-full bg-accent" />
-        </motion.div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-muted transition-colors duration-300 group-hover:text-accent">
+            Scroll
+          </span>
+          <span className="relative block h-12 w-px overflow-hidden bg-cream/10">
+            <motion.span
+              animate={reduced ? undefined : { y: ["-120%", "220%"] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute inset-x-0 h-1/2 bg-gradient-to-b from-transparent via-accent to-transparent"
+            />
+          </span>
+        </motion.a>
       </motion.div>
     </section>
   );

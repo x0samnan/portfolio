@@ -1,6 +1,6 @@
 import { OrthographicCamera } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { memo, useMemo, useRef } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
 const vertexShader = `
@@ -79,15 +79,16 @@ void main() {
   float mouseDist = distance(uv, uMouse);
   float mouseGlow = smoothstep(0.45, 0.0, mouseDist) * 0.12;
 
-  vec3 bg = vec3(0.020, 0.020, 0.020);
-  vec3 accent = vec3(0.133, 0.827, 0.933);
-  vec3 dim = vec3(0.02, 0.10, 0.12);
+  // Warm near-black charcoal + amber/copper palette (#0c0a09 / #e8a15c)
+  vec3 bg = vec3(0.047, 0.039, 0.035);
+  vec3 accent = vec3(0.910, 0.631, 0.361);
+  vec3 dim = vec3(0.110, 0.066, 0.032);
 
   vec3 color = bg;
   color += dim * n1;
-  color += accent * (1.0 - contour) * 0.035;
-  color += accent * flow * 0.025;
-  color += accent * mesh * 0.04;
+  color += accent * (1.0 - contour) * 0.038;
+  color += accent * flow * 0.028;
+  color += accent * mesh * 0.045;
   color += accent * mouseGlow;
 
   float vignette = 1.0 - smoothstep(0.4, 1.3, length(uv - 0.5) * 1.5);
@@ -145,6 +146,17 @@ export const ShaderBackground = memo(function ShaderBackground({
 }: {
   reducedMotion: boolean;
 }) {
+  // Pause the render loop entirely while the tab is hidden.
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const onVisibility = () => setHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  const frameloop = reducedMotion ? "demand" : hidden ? "never" : "always";
+
   return (
     <div
       className="fixed inset-0 -z-30 pointer-events-none"
@@ -157,7 +169,7 @@ export const ShaderBackground = memo(function ShaderBackground({
           powerPreference: "high-performance",
         }}
         dpr={[1, 1.5]}
-        frameloop={reducedMotion ? "demand" : "always"}
+        frameloop={frameloop}
         performance={{ min: 0.5 }}
       >
         <OrthographicCamera

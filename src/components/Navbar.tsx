@@ -1,5 +1,27 @@
-import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+/**
+ * Navbar — liquid-glass top bar
+ * -----------------------------
+ * - Slides in once the preloader lifts (listens for the "preloader:done"
+ *   window event; falls back to a timer when no preloader is mounted).
+ * - Hides on scroll down, reappears on scroll up; gains backdrop-blur +
+ *   hairline border after scrolling (liquid-glass feel).
+ * - Active-section pill glides between links (framer-motion layoutId).
+ * - Links + logo use the MagneticButton primitive for magnetic hover.
+ * - Mobile menu is a full-screen overlay with staggered link reveal.
+ * Degrades gracefully: no hide/show, magnets, or stagger for
+ * reduced-motion users (MagneticButton also self-disables on touch).
+ */
+import { useEffect, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  type Variants,
+} from "framer-motion";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import MagneticButton from "./MagneticButton";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 const menuItems = [
   { label: "Home", id: "home" },
@@ -10,121 +32,266 @@ const menuItems = [
   { label: "Contact", id: "contact" },
 ];
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+type LenisLike = {
+  scrollTo: (
+    target: string | number | HTMLElement,
+    options?: { offset?: number; duration?: number },
+  ) => void;
+};
+
+const getLenis = (): LenisLike | undefined =>
+  (window as unknown as { lenis?: LenisLike }).lenis;
+
+function scrollToId(id: string, reduced: boolean) {
+  const element = document.getElementById(id);
+  if (!element) return;
+  const lenis = getLenis();
+  if (lenis && !reduced) {
+    lenis.scrollTo(element, { offset: -72, duration: 1.2 });
+  } else {
+    element.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  }
+}
+
 const Navbar = () => {
+  const reduced = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const [activeItem, setActiveItem] = useState("home");
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [introDone, setIntroDone] = useState(reduced);
 
+  const { scrollY } = useScroll();
+
+  /* Wait for the preloader curtain before sliding in (fallback timer if none) */
   useEffect(() => {
+    if (reduced) {
+      setIntroDone(true);
+      return;
+    }
+    const onDone = () => setIntroDone(true);
+    window.addEventListener("preloader:done", onDone);
+    const fallback = window.setTimeout(onDone, 3200);
+    return () => {
+      window.removeEventListener("preloader:done", onDone);
+      window.clearTimeout(fallback);
+    };
+  }, [reduced]);
+
+  /* Hide on scroll down / reveal on scroll up + glass state */
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    setScrolled(y > 24);
+    if (isOpen || reduced) {
+      setHidden(false);
+      return;
+    }
+    setHidden(y > prev && y > 180);
+  });
+
+  /* Active section tracking */
+  useEffect(() => {
+    let raf = 0;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-
-      const sections = menuItems.map((item) => ({
-        id: item.id,
-        element: document.getElementById(item.id),
-      }));
-
-      const scrollPosition = window.scrollY + window.innerHeight / 3;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i];
-        if (section.element) {
-          const offsetTop = section.element.offsetTop;
-          if (scrollPosition >= offsetTop) {
-            setActiveItem(section.id);
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const scrollPosition = window.scrollY + window.innerHeight / 3;
+        for (let i = menuItems.length - 1; i >= 0; i--) {
+          const el = document.getElementById(menuItems[i].id);
+          if (el && scrollPosition >= el.offsetTop) {
+            setActiveItem(menuItems[i].id);
             break;
           }
         }
-      }
+      });
     };
-
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(raf);
+    };
   }, []);
+
+  /* Lock body scroll while the mobile menu is open */
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
 
   const handleNavClick = (id: string) => {
     setIsOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    scrollToId(id, reduced);
+  };
+
+  const overlayVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: reduced
+        ? { duration: 0 }
+        : { duration: 0.35, ease: "easeOut", staggerChildren: 0.06, delayChildren: 0.08 },
+    },
+    exit: { opacity: 0, transition: { duration: reduced ? 0 : 0.25 } },
+  };
+
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, y: reduced ? 0 : 48, rotate: reduced ? 0 : 2 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      rotate: 0,
+      transition: { duration: reduced ? 0 : 0.7, ease: EASE },
+    },
+    exit: { opacity: 0, transition: { duration: 0.15 } },
   };
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-bg/80 backdrop-blur-xl border-b border-white/5"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="container-main">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <button
-            onClick={() => handleNavClick("home")}
-            className="text-lg md:text-xl font-semibold tracking-tight text-white hover:text-accent transition-colors"
-          >
-            Samnan<span className="text-accent">.</span>
-          </button>
-
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-1">
-            {menuItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => handleNavClick(item.id)}
-                className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-full ${
-                  activeItem === item.id
-                    ? "text-white"
-                    : "text-muted hover:text-white"
-                }`}
-              >
-                {item.label}
-                {activeItem === item.id && (
-                  <span className="absolute inset-0 rounded-full bg-white/[0.06] border border-white/[0.08] -z-10" />
-                )}
-              </button>
-            ))}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-muted hover:text-white transition-colors"
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      <div
-        className={`md:hidden absolute top-full left-0 right-0 bg-bg/95 backdrop-blur-xl border-b border-white/5 transition-all duration-300 ${
-          isOpen
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 -translate-y-4 pointer-events-none"
+    <>
+      <motion.nav
+        initial={{ y: "-110%" }}
+        animate={{ y: !introDone || hidden ? "-110%" : "0%" }}
+        transition={{ duration: reduced ? 0 : 0.5, ease: EASE }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-500 ${
+          scrolled || isOpen
+            ? "bg-bg/70 backdrop-blur-xl border-b border-cream/[0.06] shadow-[0_8px_32px_-16px_rgba(0,0,0,0.6)]"
+            : "bg-transparent border-b border-transparent"
         }`}
       >
-        <div className="container-main py-4 space-y-1">
-          {menuItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => handleNavClick(item.id)}
-              className={`block w-full text-left px-4 py-3 text-base font-medium rounded-xl transition-colors ${
-                activeItem === item.id
-                  ? "text-white bg-white/[0.06]"
-                  : "text-muted hover:text-white hover:bg-white/[0.04]"
-              }`}
+        {/* hairline accent that fades in once scrolled */}
+        <span
+          aria-hidden
+          className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent transition-opacity duration-500 ${
+            scrolled ? "opacity-100" : "opacity-0"
+          }`}
+        />
+
+        <div className="container-main">
+          <div
+            className={`flex items-center justify-between transition-all duration-500 ${
+              scrolled ? "h-14 md:h-16" : "h-16 md:h-20"
+            }`}
+          >
+            {/* Logo */}
+            <MagneticButton
+              onClick={() => handleNavClick("home")}
+              strength={0.3}
+              ariaLabel="Back to top"
+              className="font-display text-lg md:text-xl font-semibold tracking-tight text-cream hover:text-accent transition-colors"
             >
-              {item.label}
+              Samnan<span className="text-accent">.</span>
+            </MagneticButton>
+
+            {/* Desktop Menu */}
+            <div className="hidden md:flex items-center gap-1">
+              {menuItems.map((item) => {
+                const active = activeItem === item.id;
+                return (
+                  <MagneticButton
+                    key={item.id}
+                    onClick={() => handleNavClick(item.id)}
+                    strength={0.25}
+                    className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-full ${
+                      active ? "text-cream" : "text-muted hover:text-cream"
+                    }`}
+                  >
+                    <span className="relative z-10">{item.label}</span>
+                    {active &&
+                      (reduced ? (
+                        <span className="absolute inset-0 rounded-full bg-cream/[0.06] border border-cream/[0.08]" />
+                      ) : (
+                        <motion.span
+                          layoutId="nav-active-pill"
+                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                          className="absolute inset-0 rounded-full bg-cream/[0.06] border border-cream/[0.08]"
+                        />
+                      ))}
+                  </MagneticButton>
+                );
+              })}
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setIsOpen((v) => !v)}
+              className="md:hidden relative p-2 text-muted hover:text-cream transition-colors"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={isOpen ? "close" : "open"}
+                  initial={{ rotate: reduced ? 0 : -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: reduced ? 0 : 90, opacity: 0 }}
+                  transition={{ duration: reduced ? 0 : 0.2 }}
+                  className="block"
+                >
+                  {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                </motion.span>
+              </AnimatePresence>
             </button>
-          ))}
+          </div>
         </div>
-      </div>
-    </nav>
+      </motion.nav>
+
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            variants={overlayVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="fixed inset-0 z-40 md:hidden bg-bg/95 backdrop-blur-2xl"
+          >
+            <div className="container-main flex h-full flex-col justify-center pt-16">
+              <nav className="space-y-1">
+                {menuItems.map((item, i) => {
+                  const active = activeItem === item.id;
+                  return (
+                    <div key={item.id} className="overflow-hidden">
+                      <motion.button
+                        variants={itemVariants}
+                        onClick={() => handleNavClick(item.id)}
+                        className={`group flex w-full items-baseline gap-4 py-2 text-left ${
+                          active ? "text-accent" : "text-cream"
+                        }`}
+                      >
+                        <span className="font-mono text-xs text-muted tabular-nums">
+                          0{i + 1}
+                        </span>
+                        <span className="font-display text-4xl font-light tracking-tight transition-colors group-hover:text-accent">
+                          {item.label}
+                        </span>
+                        <ArrowUpRight
+                          className={`ml-auto w-5 h-5 transition-all duration-300 ${
+                            active
+                              ? "text-accent opacity-100"
+                              : "text-muted opacity-0 group-hover:opacity-100 group-hover:text-accent"
+                          }`}
+                        />
+                      </motion.button>
+                    </div>
+                  );
+                })}
+              </nav>
+
+              <motion.p
+                variants={itemVariants}
+                className="mt-12 font-mono text-[10px] uppercase tracking-[0.3em] text-muted"
+              >
+                Kathmandu, Nepal — Available worldwide
+              </motion.p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 

@@ -1,25 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg: #050505;
-  --bg-soft: #0a0a0a;
-  --surface: #111111;
-  --surface-hover: #1a1a1a;
-  --accent: #22d3ee;
-  --accent-dim: rgba(34, 211, 238, 0.12);
-  --accent-glow: rgba(34, 211, 238, 0.25);
-  --text: #f5f5f5;
-  --muted: #a3a3a3;
-  --border: rgba(255, 255, 255, 0.08);
+  --bg: #0c0a09;
+  --bg-soft: #14110e;
+  --surface: #1a1612;
+  --surface-hover: #241e18;
+  --accent: #e8a15c;
+  --accent-soft: #d4a373;
+  --accent-dim: rgba(232, 161, 92, 0.12);
+  --accent-glow: rgba(232, 161, 92, 0.28);
+  --text: #f5f1ea;
+  --muted: #a39889;
+  --border: rgba(245, 241, 234, 0.08);
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--text);
   overflow-x: hidden;
+}
+
+/* Lenis smooth-scroll recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
@@ -47,7 +64,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #67e8f9;
+  background: var(--accent-soft);
 }
 
 @layer components {
@@ -60,7 +77,7 @@ body {
   }
 
   .card {
-    @apply bg-surface border border-white/[0.08] rounded-2xl p-6 md:p-8;
+    @apply bg-surface border border-cream/[0.08] rounded-2xl p-6 md:p-8;
   }
 
   .card-hover {
@@ -68,13 +85,13 @@ body {
   }
 
   .text-gradient {
-    @apply bg-gradient-to-r from-white via-white to-accent bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-cream via-cream to-accent bg-clip-text text-transparent;
   }
 
   .pill {
     @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium
-           bg-white/[0.04] border border-white/[0.08] text-muted
-           transition-colors duration-300 hover:text-white hover:border-accent/30;
+           bg-cream/[0.04] border border-cream/[0.08] text-muted
+           transition-colors duration-300 hover:text-cream hover:border-accent/30;
   }
 }
 
@@ -84,9 +101,35 @@ body {
   cursor: none !important;
 }
 
+/* --- Cinematic additions (scroll experience) --- */
+@layer components {
+  /* Frosted-glass surface */
+  .glass {
+    @apply bg-cream/[0.04] border border-cream/[0.08] backdrop-blur-md;
+  }
+
+  /* Hollow outline display text (pair with font-display for big headlines) */
+  .text-stroke {
+    -webkit-text-stroke: 1px rgba(245, 241, 234, 0.28);
+    color: transparent;
+  }
+
+  .text-stroke-accent {
+    -webkit-text-stroke: 1px rgba(232, 161, 92, 0.5);
+    color: transparent;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .custom-cursor-active,
   .custom-cursor-active * {
     cursor: auto !important;
+  }
+
+  /* Calm the marquee + grain for reduced-motion users */
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-grain {
+    animation: none !important;
   }
 }

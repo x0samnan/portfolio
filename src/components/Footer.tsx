@@ -1,5 +1,21 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { Github, Linkedin, Mail, Heart, ArrowUp } from "lucide-react";
+/**
+ * Footer — cinematic sign-off
+ * ---------------------------
+ * - Display-type marquee band across the top (Marquee primitive).
+ * - Sitemap / Connect / CTA columns stagger in on scroll.
+ * - Social icons are magnetic (MagneticButton primitive).
+ * - Oversized name lockup with scroll-linked parallax + per-letter
+ *   hover fill, a local film-grain layer, and an accent aurora glow.
+ * - Back-to-top scrolls through lenis when it is exposed on
+ *   `window.lenis`, falling back to native smooth scroll.
+ * All motion is skipped for reduced-motion users.
+ */
+import { useRef } from "react";
+import { motion, useScroll, useTransform, type Variants } from "framer-motion";
+import { ArrowUp, Github, Heart, Linkedin, Mail } from "lucide-react";
+import MagneticButton from "./MagneticButton";
+import Marquee from "./Marquee";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 const socialLinks = [
   { Icon: Github, href: "https://github.com/x0samnan", label: "GitHub" },
@@ -15,41 +31,114 @@ const siteLinks = [
   { label: "Resume", href: "#resume" },
 ];
 
+const MARQUEE_ITEMS = [
+  "Let's build something",
+  "Open to opportunities",
+  "samnan@everlabsglobal.com",
+  "Full-stack development",
+];
+
+const NOISE_SVG =
+  "data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E";
+
+type LenisLike = {
+  scrollTo: (target: string | number, options?: { duration?: number }) => void;
+};
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const reduced = useReducedMotion();
+  const footerRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
+    offset: ["start end", "end end"],
+  });
+  const nameY = useTransform(scrollYProgress, [0, 1], [90, 0]);
+  const nameOpacity = useTransform(scrollYProgress, [0, 1], [0.35, 1]);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    const lenis = (window as unknown as { lenis?: LenisLike }).lenis;
+    if (lenis && !reduced) {
+      lenis.scrollTo(0, { duration: 1.4 });
+    } else {
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    }
   };
 
+  const columnVariants: Variants = {
+    hidden: { opacity: 0, y: reduced ? 0 : 32 },
+    visible: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: reduced
+        ? { duration: 0 }
+        : { duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] },
+    }),
+  };
+
+  const renderLetters = (word: string) =>
+    word.split("").map((ch, i) => (
+      <span
+        key={i}
+        aria-hidden
+        className="inline-block transition-colors duration-300 hover:text-accent"
+      >
+        {ch}
+      </span>
+    ));
+
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-bg-soft">
+    <footer ref={footerRef} className="relative overflow-hidden border-t border-cream/[0.08] bg-bg-soft">
       {/* top aurora glow */}
       <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
       <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[60%] h-32 bg-accent/10 blur-[100px] rounded-full" />
 
-      <div className="container-main relative pt-20 pb-10">
-        {/* watermark */}
-        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[12vw] md:text-[10rem] font-bold text-white/[0.02] whitespace-nowrap select-none">
-          Samnan.
-        </div>
+      {/* local film grain */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.05]">
+        <div
+          className="animate-grain absolute -inset-[100%]"
+          style={{ backgroundImage: `url("${NOISE_SVG}")`, backgroundRepeat: "repeat" }}
+        />
+      </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8 mb-16">
+      {/* marquee band */}
+      <Marquee
+        items={MARQUEE_ITEMS}
+        separator="✦"
+        duration={32}
+        className="relative border-b border-cream/[0.06] py-5 font-display text-xl md:text-3xl font-light text-cream-dim"
+      />
+
+      <div className="container-main relative pt-20 pb-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8 mb-20">
           {/* Brand */}
-          <div className="col-span-2 md:col-span-1">
-            <span className="text-2xl font-semibold tracking-tight text-white">
+          <motion.div
+            custom={0}
+            variants={columnVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            className="col-span-2 md:col-span-1"
+          >
+            <span className="font-display text-2xl font-semibold tracking-tight text-cream">
               Samnan<span className="text-accent">.</span>
             </span>
             <p className="text-sm text-muted mt-3 leading-relaxed max-w-xs">
               Full-Stack Developer & Problem Solver crafting thoughtful digital
               experiences.
             </p>
-          </div>
+          </motion.div>
 
           {/* Sitemap */}
-          <div>
-            <h4 className="text-sm font-semibold text-white mb-4">Sitemap</h4>
+          <motion.div
+            custom={1}
+            variants={columnVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+          >
+            <h4 className="text-sm font-semibold text-cream mb-4">Sitemap</h4>
             <ul className="space-y-3">
               {siteLinks.map((link) => (
                 <li key={link.label}>
@@ -65,11 +154,17 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Connect */}
-          <div>
-            <h4 className="text-sm font-semibold text-white mb-4">Connect</h4>
+          <motion.div
+            custom={2}
+            variants={columnVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+          >
+            <h4 className="text-sm font-semibold text-cream mb-4">Connect</h4>
             <ul className="space-y-3">
               {socialLinks.map(({ Icon, href, label }) => (
                 <li key={label}>
@@ -79,49 +174,67 @@ export default function Footer() {
                     rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
                     className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     <span>{label}</span>
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Back to top / CTA */}
-          <div className="col-span-2 md:col-span-1">
-            <h4 className="text-sm font-semibold text-white mb-4">
+          <motion.div
+            custom={3}
+            variants={columnVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            className="col-span-2 md:col-span-1"
+          >
+            <h4 className="text-sm font-semibold text-cream mb-4">
               Start a project
             </h4>
             <p className="text-sm text-muted mb-5">
               Have an idea? Let's turn it into something real.
             </p>
-            <motion.button
+            <MagneticButton
               onClick={scrollToTop}
-              whileHover={reduced ? {} : { y: -2 }}
-              whileTap={reduced ? {} : { scale: 0.96 }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-sm text-white transition-all duration-300 hover:border-accent/30 hover:bg-accent-dim"
+              strength={0.35}
+              ariaLabel="Back to top"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cream/[0.04] border border-cream/[0.08] text-sm text-cream transition-all duration-300 hover:border-accent/30 hover:bg-accent-dim"
             >
               Back to top
-              <ArrowUp className="w-4 h-4" />
-            </motion.button>
-          </div>
+              <ArrowUp className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
+            </MagneticButton>
+          </motion.div>
         </div>
 
+        {/* oversized name lockup — parallax + per-letter hover fill */}
+        <motion.div
+          aria-label="Samnan Siddique"
+          style={reduced ? undefined : { y: nameY, opacity: nameOpacity }}
+          className="pointer-events-auto select-none text-center font-display font-light uppercase leading-[0.9] tracking-tight text-cream/[0.12]"
+        >
+          <div className="text-[clamp(3.5rem,15vw,13rem)]">{renderLetters("Samnan")}</div>
+          <div className="text-[clamp(3.5rem,15vw,13rem)]">{renderLetters("Siddique")}</div>
+        </motion.div>
+
         {/* Bottom bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-8 border-t border-white/[0.08]">
-          {/* Social icons */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-8 mt-10 border-t border-cream/[0.08]">
+          {/* Social icons — magnetic */}
           <div className="flex items-center gap-3">
             {socialLinks.map(({ Icon, href, label }) => (
-              <a
+              <MagneticButton
                 key={label}
                 href={href}
                 target={href.startsWith("mailto") ? undefined : "_blank"}
                 rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
-                aria-label={label}
-                className="p-2.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-muted transition-all duration-300 hover:text-white hover:border-accent/30 hover:bg-accent-dim"
+                ariaLabel={label}
+                strength={0.4}
+                className="p-2.5 rounded-full bg-cream/[0.04] border border-cream/[0.08] text-muted transition-colors duration-300 hover:text-cream hover:border-accent/30 hover:bg-accent-dim"
               >
                 <Icon className="w-4 h-4" />
-              </a>
+              </MagneticButton>
             ))}
           </div>
 

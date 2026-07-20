@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Mail,
   Send,
@@ -11,7 +11,8 @@ import {
 } from "lucide-react";
 import { TiltCard } from "./TiltCard";
 import { SpotlightCard } from "./SpotlightCard";
-import { FloatingOrbs } from "./FloatingOrbs";
+import MagneticButton from "./MagneticButton";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -51,6 +52,71 @@ const contactLinks = [
   },
 ];
 
+/* Cinematic headline — word-by-word masked reveal */
+const headlineWords: { text: string; gradient?: boolean }[] = [
+  { text: "Let's" },
+  { text: "build" },
+  { text: "something" },
+  { text: "great", gradient: true },
+  { text: "together." },
+];
+
+interface FloatingFieldProps {
+  id: string;
+  label: string;
+  type?: string;
+  textarea?: boolean;
+  value: string;
+  onChange: (value: string) => void;
+}
+
+function FloatingField({
+  id,
+  label,
+  type = "text",
+  textarea = false,
+  value,
+  onChange,
+}: FloatingFieldProps) {
+  const fieldClasses =
+    "peer w-full rounded-xl bg-white/[0.04] border border-white/[0.08] px-4 text-white text-sm outline-none transition-all duration-300 placeholder-transparent focus:border-accent/60 focus:bg-white/[0.06] focus:ring-1 focus:ring-accent/25 focus:shadow-glow-sm";
+  const restTop = textarea
+    ? "peer-placeholder-shown:top-6"
+    : "peer-placeholder-shown:top-[1.05rem]";
+
+  return (
+    <div className="relative">
+      {textarea ? (
+        <textarea
+          id={id}
+          required
+          rows={5}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder=" "
+          className={`${fieldClasses} resize-none pt-7 pb-3`}
+        />
+      ) : (
+        <input
+          id={id}
+          type={type}
+          required
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder=" "
+          className={`${fieldClasses} pt-6 pb-2`}
+        />
+      )}
+      <label
+        htmlFor={id}
+        className={`pointer-events-none absolute left-4 top-2.5 text-[10px] uppercase tracking-wider text-muted transition-all duration-200 peer-focus:top-2.5 peer-focus:text-[10px] peer-focus:uppercase peer-focus:tracking-wider peer-focus:text-accent ${restTop} peer-placeholder-shown:text-sm peer-placeholder-shown:normal-case peer-placeholder-shown:tracking-normal`}
+      >
+        {label}
+      </label>
+    </div>
+  );
+}
+
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
@@ -66,22 +132,49 @@ export default function Contact() {
     const body = `Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
     window.location.href = `mailto:samnan@everlabsglobal.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
+    window.setTimeout(() => setSubmitted(false), 5000);
   };
-
-  const inputClasses =
-    "w-full px-4 py-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-sm placeholder:text-muted-dark outline-none transition-all duration-300 focus:border-accent/50 focus:bg-white/[0.06] focus:ring-1 focus:ring-accent/20";
 
   return (
     <section id="contact" className="section-padding relative overflow-hidden">
-      <FloatingOrbs />
+      {/* Warm ambient orbs */}
+      {!reduced && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+          style={{ contain: "paint layout" }}
+        >
+          <motion.div
+            className="absolute -top-32 right-[-10%] h-96 w-96 rounded-full blur-[110px]"
+            style={{ background: "rgba(232,161,92,0.10)" }}
+            animate={{ x: [0, -40, 20, 0], y: [0, 30, -20, 0] }}
+            transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="absolute bottom-[-15%] left-[-8%] h-80 w-80 rounded-full blur-[100px]"
+            style={{ background: "rgba(212,163,115,0.08)" }}
+            animate={{ x: [0, 30, -20, 0], y: [0, -25, 15, 0] }}
+            transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </div>
+      )}
 
-      {/* subtle grid */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.025]"
+      {/* Dot grid — fades in on scroll, radially masked */}
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        initial={reduced ? { opacity: 0.06 } : { opacity: 0 }}
+        whileInView={{ opacity: 0.06 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.8, ease: "easeOut" }}
         style={{
           backgroundImage:
-            "radial-gradient(circle, rgba(34,211,238,1) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
+            "radial-gradient(circle, rgba(232,161,92,0.7) 1px, transparent 1px)",
+          backgroundSize: "34px 34px",
+          maskImage:
+            "radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent)",
         }}
       />
 
@@ -93,16 +186,44 @@ export default function Contact() {
         className="container-main relative"
       >
         {/* Section Header */}
-        <motion.div variants={itemVariants} className="max-w-2xl mb-16 md:mb-20">
-          <span className="text-xs font-medium uppercase tracking-widest text-accent mb-4 block">
+        <div className="max-w-3xl mb-16 md:mb-20">
+          <motion.span
+            variants={itemVariants}
+            className="text-xs font-medium uppercase tracking-widest text-accent mb-4 block"
+          >
             Contact
-          </span>
-          <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-white mb-6">
-            Let's build something{" "}
-            <span className="text-gradient">great</span> together.
+          </motion.span>
+          <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-tight text-white mb-6 leading-[1.08]">
+            {headlineWords.map((word, i) => (
+              <span
+                key={word.text}
+                className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em]"
+              >
+                <motion.span
+                  className={`inline-block ${word.gradient ? "text-gradient" : ""}`}
+                  initial={reduced ? false : { y: "115%" }}
+                  whileInView={{ y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{
+                    duration: 0.85,
+                    delay: 0.12 + i * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  {word.text}
+                  {i < headlineWords.length - 1 ? "\u00A0" : ""}
+                </motion.span>
+              </span>
+            ))}
           </h2>
-          <div className="h-px w-24 bg-gradient-to-r from-accent/80 to-transparent" />
-        </motion.div>
+          <motion.div
+            initial={reduced ? false : { scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="h-px w-24 origin-left bg-gradient-to-r from-accent/80 to-transparent"
+          />
+        </div>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Floating info cards */}
@@ -122,13 +243,17 @@ export default function Contact() {
                     rel={link.href.startsWith("mailto") ? undefined : "noopener noreferrer"}
                     className="group flex items-center gap-5 p-5 rounded-2xl bg-surface border border-white/[0.08] transition-colors duration-300 hover:border-accent/30 hover:bg-surface-hover"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-accent-dim border border-accent/10 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-accent-dim border border-accent/10 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                       <link.icon className="w-5 h-5 text-accent" />
                     </div>
-                    <div className="flex-1 min-w-0">
+                    <div className="flex-1 min-w-0 transition-transform duration-300 group-hover:translate-x-1">
                       <p className="text-xs text-muted mb-0.5">{link.label}</p>
-                      <p className="text-white font-medium truncate group-hover:text-accent transition-colors">
+                      <p className="relative inline-block max-w-full text-white font-medium truncate group-hover:text-accent transition-colors">
                         {link.value}
+                        <span
+                          aria-hidden
+                          className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-300 ease-out group-hover:scale-x-100"
+                        />
                       </p>
                     </div>
                     <ArrowUpRight className="w-4 h-4 text-muted transition-all duration-300 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -150,74 +275,84 @@ export default function Contact() {
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-xs text-muted mb-2 ml-1">
-                      Name
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) =>
-                        setFormData({ ...formData, name: e.target.value })
-                      }
-                      placeholder="Your name"
-                      className={inputClasses}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs text-muted mb-2 ml-1">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
-                      }
-                      placeholder="you@example.com"
-                      className={inputClasses}
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs text-muted mb-2 ml-1">
-                    Message
-                  </label>
-                  <textarea
-                    required
-                    rows={5}
-                    value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                    placeholder="Tell me about your project..."
-                    className={`${inputClasses} resize-none`}
+                  <FloatingField
+                    id="contact-name"
+                    label="Name"
+                    value={formData.name}
+                    onChange={(v) => setFormData({ ...formData, name: v })}
+                  />
+                  <FloatingField
+                    id="contact-email"
+                    label="Email"
+                    type="email"
+                    value={formData.email}
+                    onChange={(v) => setFormData({ ...formData, email: v })}
                   />
                 </div>
 
-                <motion.button
-                  type="submit"
-                  disabled={submitted}
-                  whileHover={reduced ? {} : { scale: 1.02 }}
-                  whileTap={reduced ? {} : { scale: 0.98 }}
-                  className="group w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-accent text-bg font-semibold text-sm transition-all duration-300 hover:shadow-glow disabled:opacity-70 disabled:cursor-default"
+                <FloatingField
+                  id="contact-message"
+                  label="Message"
+                  textarea
+                  value={formData.message}
+                  onChange={(v) => setFormData({ ...formData, message: v })}
+                />
+
+                {/* Magnetic submit with shine sweep + success state */}
+                <MagneticButton
+                  strength={0.25}
+                  ariaLabel="Send message"
+                  className="w-full"
                 >
-                  {submitted ? (
-                    <>
-                      <Check className="w-4 h-4" />
-                      Opening email client...
-                    </>
-                  ) : (
-                    <>
-                      Send Message
-                      <Send className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                    </>
-                  )}
-                </motion.button>
+                  <span
+                    className={`group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-accent px-5 py-3 text-sm font-semibold text-bg transition-all duration-300 hover:shadow-glow active:scale-[0.97] ${
+                      submitted ? "shadow-glow" : ""
+                    }`}
+                  >
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                    />
+                    <AnimatePresence mode="wait" initial={false}>
+                      {submitted ? (
+                        <motion.span
+                          key="sent"
+                          className="relative inline-flex items-center gap-2"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.25 }}
+                        >
+                          <motion.span
+                            initial={reduced ? false : { scale: 0, rotate: -45 }}
+                            animate={{ scale: 1, rotate: 0 }}
+                            transition={{
+                              type: "spring",
+                              stiffness: 400,
+                              damping: 15,
+                            }}
+                            className="inline-flex"
+                          >
+                            <Check className="w-4 h-4" />
+                          </motion.span>
+                          Opening email client...
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          key="send"
+                          className="relative inline-flex items-center gap-2"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.25 }}
+                        >
+                          Send Message
+                          <Send className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </span>
+                </MagneticButton>
               </form>
             </SpotlightCard>
           </motion.div>

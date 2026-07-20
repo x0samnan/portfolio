@@ -1,4 +1,5 @@
 import Navbar from "./components/Navbar";
+import Preloader from "./components/Preloader";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Experience from "./components/Experience";
@@ -7,23 +8,31 @@ import ResumePage from "./components/ResumePage";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import { Atmosphere } from "./components/Atmosphere";
+import { ScrollScene } from "./components/ScrollScene";
+import { ScrollProgress } from "./components/ScrollProgress";
+import { SmoothScroll } from "./motion/SmoothScroll";
 
 function App() {
   return (
-    <div className="relative min-h-screen bg-bg text-white selection:bg-accent-dim selection:text-accent">
-      <Atmosphere />
+    <SmoothScroll>
+      <div className="relative min-h-screen bg-bg text-white selection:bg-accent-dim selection:text-accent">
+        <Preloader />
+        <Atmosphere />
+        <ScrollScene />
+        <ScrollProgress />
 
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Education />
-        <ResumePage />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+        <Navbar />
+        <main>
+          <Hero />
+          <About />
+          <Experience />
+          <Education />
+          <ResumePage />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </SmoothScroll>
   );
 }
 

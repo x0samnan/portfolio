@@ -2,6 +2,7 @@ import { memo } from "react";
 import { AmbientGlow } from "./AmbientGlow";
 import { CustomCursor } from "./CustomCursor";
 import { ShaderBackground } from "./ShaderBackground";
+import { Grain } from "../motion/Grain";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
 export const Atmosphere = memo(function Atmosphere() {
@@ -11,6 +12,8 @@ export const Atmosphere = memo(function Atmosphere() {
     <>
       <ShaderBackground reducedMotion={reducedMotion} />
       <AmbientGlow reducedMotion={reducedMotion} />
+      {/* Cinematic film grain over the whole experience */}
+      <Grain opacity={0.045} />
       <CustomCursor />
     </>
   );
