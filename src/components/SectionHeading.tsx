@@ -60,16 +60,16 @@ export default function SectionHeading({
   if (reducedMotion) {
     return (
       <div className={`${centered ? "text-center" : ""} ${className}`}>
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.3em] text-cyan-400">
           {index ? `${index} — ` : ""}
           {eyebrow}
         </p>
-        <h2 className="mt-4 font-display text-4xl font-light tracking-tight text-cream md:text-6xl">
+        <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-white md:text-6xl">
           {title}
         </h2>
         {showLine && (
           <div
-            className={`mt-6 h-px w-24 bg-accent/50 ${centered ? "mx-auto" : ""}`}
+            className={`mt-6 h-[2px] w-28 bg-gradient-to-r from-cyan-400 via-violet-500 to-transparent ${centered ? "mx-auto" : ""}`}
           />
         )}
       </div>
@@ -83,7 +83,7 @@ export default function SectionHeading({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.6 }}
         transition={{ duration: 0.6, ease: EASE }}
-        className="font-mono text-xs uppercase tracking-[0.3em] text-accent"
+        className="font-mono text-xs font-semibold uppercase tracking-[0.3em] text-cyan-400"
       >
         {index ? `${index} — ` : ""}
         {eyebrow}
@@ -91,14 +91,14 @@ export default function SectionHeading({
 
       {wordReveal ? (
         <h2
-          className={`mt-4 flex flex-wrap gap-x-[0.28em] overflow-hidden font-display text-4xl font-light tracking-tight text-cream md:text-6xl ${
+          className={`mt-4 flex flex-wrap gap-x-[0.28em] overflow-hidden font-display text-4xl font-bold tracking-tight text-white md:text-6xl ${
             centered ? "justify-center" : ""
           }`}
         >
           {words.map((word, i) => (
             <span key={i} className="overflow-hidden pb-1">
               <motion.span
-                className={`inline-block ${isAccent(word) ? "text-accent" : ""}`}
+                className={`inline-block ${isAccent(word) ? "text-gradient-cyber" : ""}`}
                 initial={{ y: "110%" }}
                 whileInView={{ y: 0 }}
                 viewport={{ once: true, amount: 0.6 }}
@@ -119,7 +119,7 @@ export default function SectionHeading({
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.8, delay: 0.08, ease: EASE }}
-          className="mt-4 font-display text-4xl font-light tracking-tight text-cream md:text-6xl"
+          className="mt-4 font-display text-4xl font-bold tracking-tight text-white md:text-6xl"
         >
           {title}
         </motion.h2>
@@ -131,7 +131,7 @@ export default function SectionHeading({
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
-          className={`mt-6 h-px w-24 bg-gradient-to-r from-accent/70 to-accent/10 ${
+          className={`mt-6 h-[2px] w-28 bg-gradient-to-r from-cyan-400 via-violet-500 to-transparent ${
             centered ? "mx-auto origin-center" : "origin-left"
           }`}
         />

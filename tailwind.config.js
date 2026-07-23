@@ -7,35 +7,38 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Warm near-black charcoal (stone-950 family)
+        // Deep obsidian void base
         bg: {
-          DEFAULT: '#0c0a09',
-          soft: '#14110e',
+          DEFAULT: '#07090e',
+          soft: '#0e111a',
         },
         surface: {
-          DEFAULT: '#1a1612',
-          hover: '#241e18',
+          DEFAULT: '#141724',
+          hover: '#1c2236',
         },
-        // Warm amber / copper accent
+        // Electric Cyan & Violet Accents
         accent: {
-          DEFAULT: '#e8a15c',
-          soft: '#d4a373',
-          dim: 'rgba(232, 161, 92, 0.12)',
-          glow: 'rgba(232, 161, 92, 0.28)',
+          DEFAULT: '#00f2fe',
+          soft: '#4facfe',
+          secondary: '#7928ca',
+          lime: '#38ef7d',
+          dim: 'rgba(0, 242, 254, 0.15)',
+          glow: 'rgba(0, 242, 254, 0.35)',
         },
-        // Warm off-white text + muted
+        // Off-white text + muted slate
         cream: {
-          DEFAULT: '#f5f1ea',
-          dim: '#c9c1b4',
+          DEFAULT: '#f8fafc',
+          dim: '#cbd5e1',
         },
         muted: {
-          DEFAULT: '#a39889',
-          dark: '#6f6759',
+          DEFAULT: '#94a3b8',
+          dark: '#64748b',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Fraunces', 'Georgia', 'serif'],
+        display: ['Syne', 'Space Grotesk', 'sans-serif'],
+        heading: ['"Space Grotesk"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       animation: {

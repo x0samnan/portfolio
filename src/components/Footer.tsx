@@ -89,10 +89,10 @@ export default function Footer() {
     ));
 
   return (
-    <footer ref={footerRef} className="relative overflow-hidden border-t border-cream/[0.08] bg-bg-soft">
+    <footer ref={footerRef} className="relative overflow-hidden border-t border-white/10 bg-bg-soft">
       {/* top aurora glow */}
-      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
-      <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[60%] h-32 bg-accent/10 blur-[100px] rounded-full" />
+      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-[2px] bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent" />
+      <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[60%] h-32 bg-cyan-500/10 blur-[100px] rounded-full" />
 
       {/* local film grain */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.05]">
@@ -107,142 +107,142 @@ export default function Footer() {
         items={MARQUEE_ITEMS}
         separator="✦"
         duration={32}
-        className="relative border-b border-cream/[0.06] py-5 font-display text-xl md:text-3xl font-light text-cream-dim"
+        className="relative border-b border-white/10 py-5 font-display text-xl md:text-3xl font-semibold text-slate-300"
       />
 
       <div className="container-main relative pt-20 pb-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8 mb-20">
-          {/* Brand */}
-          <motion.div
-            custom={0}
-            variants={columnVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            className="col-span-2 md:col-span-1"
-          >
-            <span className="font-display text-2xl font-semibold tracking-tight text-cream">
-              Samnan<span className="text-accent">.</span>
-            </span>
-            <p className="text-sm text-muted mt-3 leading-relaxed max-w-xs">
-              Full-Stack Developer & Problem Solver crafting thoughtful digital
-              experiences.
-            </p>
-          </motion.div>
-
-          {/* Sitemap */}
-          <motion.div
-            custom={1}
-            variants={columnVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-          >
-            <h4 className="text-sm font-semibold text-cream mb-4">Sitemap</h4>
-            <ul className="space-y-3">
-              {siteLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
-                  >
-                    <span className="relative">
-                      {link.label}
-                      <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-accent transition-all duration-300 group-hover:w-full" />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Connect */}
-          <motion.div
-            custom={2}
-            variants={columnVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-          >
-            <h4 className="text-sm font-semibold text-cream mb-4">Connect</h4>
-            <ul className="space-y-3">
-              {socialLinks.map(({ Icon, href, label }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target={href.startsWith("mailto") ? undefined : "_blank"}
-                    rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
-                    className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
-                  >
-                    <Icon className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    <span>{label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Back to top / CTA */}
-          <motion.div
-            custom={3}
-            variants={columnVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            className="col-span-2 md:col-span-1"
-          >
-            <h4 className="text-sm font-semibold text-cream mb-4">
-              Start a project
-            </h4>
-            <p className="text-sm text-muted mb-5">
-              Have an idea? Let's turn it into something real.
-            </p>
-            <MagneticButton
-              onClick={scrollToTop}
-              strength={0.35}
-              ariaLabel="Back to top"
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cream/[0.04] border border-cream/[0.08] text-sm text-cream transition-all duration-300 hover:border-accent/30 hover:bg-accent-dim"
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8 mb-20">
+            {/* Brand */}
+            <motion.div
+              custom={0}
+              variants={columnVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+              className="col-span-2 md:col-span-1"
             >
-              Back to top
-              <ArrowUp className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
-            </MagneticButton>
-          </motion.div>
-        </div>
+              <span className="font-display text-2xl font-bold tracking-tight text-white">
+                Samnan<span className="text-cyan-400">.</span>
+              </span>
+              <p className="text-sm text-slate-400 mt-3 leading-relaxed max-w-xs">
+                Creative Designer & Full-Stack Engineer crafting high-performance digital
+                experiences.
+              </p>
+            </motion.div>
 
-        {/* oversized name lockup — parallax + per-letter hover fill */}
-        <motion.div
-          aria-label="Samnan Siddique"
-          style={reduced ? undefined : { y: nameY, opacity: nameOpacity }}
-          className="pointer-events-auto select-none text-center font-display font-light uppercase leading-[0.9] tracking-tight text-cream/[0.12]"
-        >
-          <div className="text-[clamp(3.5rem,15vw,13rem)]">{renderLetters("Samnan")}</div>
-          <div className="text-[clamp(3.5rem,15vw,13rem)]">{renderLetters("Siddique")}</div>
-        </motion.div>
+            {/* Sitemap */}
+            <motion.div
+              custom={1}
+              variants={columnVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+            >
+              <h4 className="text-sm font-bold text-white mb-4">Sitemap</h4>
+              <ul className="space-y-3">
+                {siteLinks.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      className="group inline-flex items-center gap-1.5 text-sm text-slate-400 transition-colors hover:text-cyan-300"
+                    >
+                      <span className="relative">
+                        {link.label}
+                        <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-cyan-400 transition-all duration-300 group-hover:w-full" />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
 
-        {/* Bottom bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-8 mt-10 border-t border-cream/[0.08]">
-          {/* Social icons — magnetic */}
-          <div className="flex items-center gap-3">
-            {socialLinks.map(({ Icon, href, label }) => (
+            {/* Connect */}
+            <motion.div
+              custom={2}
+              variants={columnVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+            >
+              <h4 className="text-sm font-bold text-white mb-4">Connect</h4>
+              <ul className="space-y-3">
+                {socialLinks.map(({ Icon, href, label }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target={href.startsWith("mailto") ? undefined : "_blank"}
+                      rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+                      className="group inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-cyan-300"
+                    >
+                      <Icon className="w-4 h-4 text-cyan-400 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      <span>{label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+
+            {/* Back to top / CTA */}
+            <motion.div
+              custom={3}
+              variants={columnVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+              className="col-span-2 md:col-span-1"
+            >
+              <h4 className="text-sm font-bold text-white mb-4">
+                Start a project
+              </h4>
+              <p className="text-sm text-slate-400 mb-5">
+                Have an idea? Let's turn it into something real.
+              </p>
               <MagneticButton
-                key={label}
-                href={href}
-                target={href.startsWith("mailto") ? undefined : "_blank"}
-                rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
-                ariaLabel={label}
-                strength={0.4}
-                className="p-2.5 rounded-full bg-cream/[0.04] border border-cream/[0.08] text-muted transition-colors duration-300 hover:text-cream hover:border-accent/30 hover:bg-accent-dim"
+                onClick={scrollToTop}
+                strength={0.35}
+                ariaLabel="Back to top"
+                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.04] border border-white/10 text-sm text-white transition-all duration-300 hover:border-cyan-400/40 hover:bg-cyan-500/10"
               >
-                <Icon className="w-4 h-4" />
+                Back to top
+                <ArrowUp className="w-4 h-4 text-cyan-400 transition-transform duration-300 group-hover:-translate-y-0.5" />
               </MagneticButton>
-            ))}
+            </motion.div>
           </div>
 
-          {/* Copyright */}
-          <div className="text-center md:text-right text-sm text-muted">
-            <p className="flex items-center justify-center md:justify-end gap-1.5">
-              Made with <Heart className="w-3.5 h-3.5 text-accent" /> by Samnan
-            </p>
+          {/* oversized name lockup */}
+          <motion.div
+            aria-label="Samnan Siddique"
+            style={reduced ? undefined : { y: nameY, opacity: nameOpacity }}
+            className="pointer-events-auto select-none text-center font-display font-bold uppercase leading-[0.9] tracking-tight text-white/[0.08]"
+          >
+            <div className="text-[clamp(3.5rem,15vw,13rem)]">{renderLetters("Samnan")}</div>
+            <div className="text-[clamp(3.5rem,15vw,13rem)]">{renderLetters("Siddique")}</div>
+          </motion.div>
+
+          {/* Bottom bar */}
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-8 mt-10 border-t border-white/10">
+            {/* Social icons — magnetic */}
+            <div className="flex items-center gap-3">
+              {socialLinks.map(({ Icon, href, label }) => (
+                <MagneticButton
+                  key={label}
+                  href={href}
+                  target={href.startsWith("mailto") ? undefined : "_blank"}
+                  rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+                  ariaLabel={label}
+                  strength={0.4}
+                  className="p-2.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-400 transition-all duration-300 hover:text-white hover:border-cyan-400/40 hover:bg-cyan-500/10"
+                >
+                  <Icon className="w-4 h-4" />
+                </MagneticButton>
+              ))}
+            </div>
+
+            {/* Copyright */}
+            <div className="text-center md:text-right text-sm text-slate-400">
+              <p className="flex items-center justify-center md:justify-end gap-1.5">
+                Made with <Heart className="w-3.5 h-3.5 text-cyan-400" /> by Samnan
+              </p>
             <p className="text-muted-dark mt-1">
               © {currentYear} Samnan Siddique. All rights reserved.
             </p>

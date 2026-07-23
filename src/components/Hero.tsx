@@ -170,25 +170,25 @@ const Hero = () => {
           <div className="order-2 lg:order-1 text-center lg:text-left">
             {/* Monogram */}
             <motion.div variants={itemVariants} className="mb-8">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-surface border border-cream/[0.08] shadow-glow-sm">
-                <span className="text-2xl font-bold font-display text-cream">
-                  S<span className="text-accent">.</span>
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-surface/90 border border-cyan-500/20 shadow-[0_0_25px_rgba(0,242,254,0.15)]">
+                <span className="text-2xl font-bold font-display text-white">
+                  S<span className="text-cyan-400">.</span>
                 </span>
               </div>
             </motion.div>
 
             {/* Eyebrow */}
             <motion.div variants={itemVariants} className="mb-6">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent-dim border border-accent/10 text-xs font-mono uppercase tracking-widest text-accent">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-mono uppercase tracking-widest text-cyan-400 shadow-[0_0_15px_rgba(0,242,254,0.2)]">
                 <Code2 className="w-3.5 h-3.5" />
-                Full-Stack Developer
+                Creative Designer & Full-Stack Engineer
               </span>
             </motion.div>
 
             {/* Name */}
             <KineticHeading
               text="Samnan Siddique"
-              className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5.2rem] font-semibold tracking-tight text-cream mb-6 leading-[1.05]"
+              className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5.2rem] font-bold tracking-tight text-white mb-6 leading-[1.05]"
               baseDelay={0.35}
               reduced={reduced}
               accentWords={[1]}
@@ -197,12 +197,12 @@ const Hero = () => {
             {/* Tagline */}
             <motion.p
               variants={itemVariants}
-              className="max-w-xl mx-auto lg:mx-0 text-lg md:text-xl text-muted leading-relaxed mb-10"
+              className="max-w-xl mx-auto lg:mx-0 text-lg md:text-xl text-slate-300 leading-relaxed mb-10"
             >
               Co-Founder of{" "}
-              <span className="text-cream font-medium">Everlabs Global</span>.
-              I help fashion founders turn abstract concepts into concrete
-              realities — through engineering, automation, and cinematic
+              <span className="text-white font-semibold">Everlabs Global</span>.
+              I help visionaries turn abstract concepts into concrete digital
+              realities — through high-performance engineering, interactive 3D, and cinematic
               creative direction.
             </motion.p>
 
@@ -221,10 +221,10 @@ const Hero = () => {
                     duration: 0.4,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group relative px-3.5 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-medium rounded-full bg-cream/[0.04] border border-cream/[0.08] text-muted overflow-hidden transition-colors duration-300 hover:text-cream hover:border-accent/40"
+                  className="group relative px-3.5 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-medium rounded-full bg-white/[0.04] border border-white/10 text-slate-300 overflow-hidden transition-all duration-300 hover:text-cyan-300 hover:border-cyan-400/40 hover:bg-cyan-500/10"
                 >
                   <span className="relative z-10">{tech}</span>
-                  <span className="absolute inset-0 bg-accent-dim opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <span className="absolute inset-0 bg-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </motion.span>
               ))}
             </motion.div>
@@ -236,17 +236,17 @@ const Hero = () => {
             >
               <a
                 href="#contact"
-                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-accent text-bg font-semibold text-sm transition-all duration-300 hover:shadow-glow hover:scale-[1.03]"
+                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-cyan-400 via-cyan-500 to-violet-600 text-slate-950 font-bold text-sm transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,242,254,0.4)] hover:scale-[1.03]"
               >
                 <Mail className="w-4 h-4" />
                 Get in Touch
               </a>
               <a
                 href="#experience"
-                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-cream/[0.04] border border-cream/[0.08] text-sm font-medium text-cream transition-all duration-300 hover:bg-cream/[0.08] hover:border-cream/15"
+                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/[0.04] border border-white/10 text-sm font-medium text-white transition-all duration-300 hover:bg-white/[0.08] hover:border-cyan-400/30"
               >
                 View Work
-                <ArrowDown className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                <ArrowDown className="w-4 h-4 text-cyan-400 transition-transform duration-300 group-hover:translate-y-0.5" />
               </a>
             </motion.div>
 

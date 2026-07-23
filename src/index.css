@@ -1,21 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg: #0c0a09;
-  --bg-soft: #14110e;
-  --surface: #1a1612;
-  --surface-hover: #241e18;
-  --accent: #e8a15c;
-  --accent-soft: #d4a373;
-  --accent-dim: rgba(232, 161, 92, 0.12);
-  --accent-glow: rgba(232, 161, 92, 0.28);
-  --text: #f5f1ea;
-  --muted: #a39889;
-  --border: rgba(245, 241, 234, 0.08);
+  /* Ultra-dark obsidian void base */
+  --bg: #07090e;
+  --bg-soft: #0e111a;
+  --surface: #141724;
+  --surface-hover: #1c2236;
+  
+  /* Vibrant Electric Accents: Cyan, Violet, Neon Lime */
+  --accent: #00f2fe;
+  --accent-secondary: #7928ca;
+  --accent-lime: #38ef7d;
+  --accent-soft: #4facfe;
+  --accent-dim: rgba(0, 242, 254, 0.15);
+  --accent-glow: rgba(0, 242, 254, 0.35);
+  --accent-violet-glow: rgba(121, 40, 202, 0.35);
+
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: rgba(248, 250, 252, 0.1);
+  --glass-border: rgba(0, 242, 254, 0.2);
 }
 
 html {
@@ -46,8 +54,8 @@ body {
 }
 
 ::selection {
-  background-color: var(--accent-dim);
-  color: var(--accent);
+  background-color: rgba(0, 242, 254, 0.25);
+  color: #00f2fe;
 }
 
 ::-webkit-scrollbar {
@@ -59,12 +67,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--accent);
+  background: linear-gradient(to bottom, #00f2fe, #7928ca);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-soft);
+  background: #00f2fe;
 }
 
 @layer components {
@@ -77,21 +85,25 @@ body {
   }
 
   .card {
-    @apply bg-surface border border-cream/[0.08] rounded-2xl p-6 md:p-8;
+    @apply bg-surface/80 backdrop-blur-xl border border-white/10 rounded-2xl p-6 md:p-8 relative overflow-hidden transition-all duration-300;
   }
 
   .card-hover {
-    @apply transition-all duration-300 hover:border-accent/30 hover:bg-surface-hover;
+    @apply hover:border-cyan-400/40 hover:bg-surface-hover/90 hover:shadow-[0_0_30px_rgba(0,242,254,0.15)];
   }
 
   .text-gradient {
-    @apply bg-gradient-to-r from-cream via-cream to-accent bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-white via-cyan-200 to-cyan-400 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-cyber {
+    @apply bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent;
   }
 
   .pill {
     @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium
-           bg-cream/[0.04] border border-cream/[0.08] text-muted
-           transition-colors duration-300 hover:text-cream hover:border-accent/30;
+           bg-white/[0.04] border border-white/10 text-slate-300
+           transition-all duration-300 hover:text-cyan-300 hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:shadow-[0_0_15px_rgba(0,242,254,0.2)];
   }
 }
 
@@ -101,22 +113,39 @@ body {
   cursor: none !important;
 }
 
-/* --- Cinematic additions (scroll experience) --- */
+/* --- Creative Designer Cyber Additions --- */
 @layer components {
-  /* Frosted-glass surface */
+  /* Cyber Frosted Glass Surface */
   .glass {
-    @apply bg-cream/[0.04] border border-cream/[0.08] backdrop-blur-md;
+    @apply bg-slate-950/40 border border-white/10 backdrop-blur-md shadow-2xl;
   }
 
-  /* Hollow outline display text (pair with font-display for big headlines) */
+  .glass-cyber {
+    @apply bg-slate-900/40 border border-cyan-500/20 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+  }
+
+  /* Hollow outline display text */
   .text-stroke {
-    -webkit-text-stroke: 1px rgba(245, 241, 234, 0.28);
+    -webkit-text-stroke: 1px rgba(248, 250, 252, 0.3);
     color: transparent;
   }
 
   .text-stroke-accent {
-    -webkit-text-stroke: 1px rgba(232, 161, 92, 0.5);
+    -webkit-text-stroke: 1px rgba(0, 242, 254, 0.6);
     color: transparent;
+  }
+
+  .text-stroke-violet {
+    -webkit-text-stroke: 1px rgba(168, 85, 247, 0.6);
+    color: transparent;
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 35px -5px rgba(0, 242, 254, 0.4);
+  }
+
+  .glow-violet {
+    box-shadow: 0 0 35px -5px rgba(121, 40, 202, 0.4);
   }
 }
 
@@ -126,10 +155,10 @@ body {
     cursor: auto !important;
   }
 
-  /* Calm the marquee + grain for reduced-motion users */
   .animate-marquee,
   .animate-marquee-reverse,
   .animate-grain {
     animation: none !important;
   }
 }
+

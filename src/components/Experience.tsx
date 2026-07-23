@@ -136,10 +136,10 @@ const ExperienceCard = ({
         ref={cardRef}
         onMouseMove={handleMove}
         onMouseLeave={() => setGlow(null)}
-        className={`group relative overflow-hidden rounded-3xl border bg-surface p-7 md:p-10 transition-colors duration-300 ${
+        className={`group relative overflow-hidden rounded-3xl border bg-surface/90 backdrop-blur-xl p-7 md:p-10 transition-colors duration-300 ${
           isCurrent
-            ? "border-accent/40 shadow-glow"
-            : "border-white/[0.08] hover:border-accent/25"
+            ? "border-cyan-400/50 shadow-[0_0_30px_rgba(0,242,254,0.2)]"
+            : "border-white/10 hover:border-cyan-400/30"
         }`}
       >
         {/* Cursor spotlight glow */}
@@ -147,7 +147,7 @@ const ExperienceCard = ({
           <div
             className="pointer-events-none absolute -inset-px z-10 transition-opacity duration-300"
             style={{
-              background: `radial-gradient(560px circle at ${glow.x}px ${glow.y}px, rgba(232,161,92,0.13), transparent 45%)`,
+              background: `radial-gradient(560px circle at ${glow.x}px ${glow.y}px, rgba(0,242,254,0.15), transparent 45%)`,
             }}
           />
         )}
@@ -155,21 +155,21 @@ const ExperienceCard = ({
         {/* Border-sheen sweep on hover */}
         {!reduced && (
           <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
-            <div className="absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.08] to-transparent -translate-x-[250%] transition-transform duration-[1100ms] ease-out group-hover:translate-x-[450%]" />
+            <div className="absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-cyan-400/15 to-transparent -translate-x-[250%] transition-transform duration-[1100ms] ease-out group-hover:translate-x-[450%]" />
           </div>
         )}
 
-        {/* Giant index watermark (parallaxed via GSAP) */}
+        {/* Giant index watermark */}
         <span
           ref={watermarkRef}
-          className="absolute -top-6 -right-2 text-[7rem] md:text-[9rem] font-bold text-white/[0.03] select-none pointer-events-none leading-none"
+          className="absolute -top-6 -right-2 text-[7rem] md:text-[9rem] font-bold text-white/[0.04] select-none pointer-events-none leading-none"
         >
           0{index + 1}
         </span>
 
-        {/* Warm sheen on the current role */}
+        {/* Cyan/Violet sheen on current role */}
         {isCurrent && (
-          <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.07] via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-violet-500/5 to-transparent pointer-events-none" />
         )}
 
         <div className="relative">
@@ -177,7 +177,7 @@ const ExperienceCard = ({
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-5">
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-2">
-                {/* Masked reveal for the role title */}
+                {/* Role title */}
                 <div className="overflow-hidden">
                   <motion.h3
                     initial={reduced ? false : { y: "115%" }}
@@ -188,33 +188,33 @@ const ExperienceCard = ({
                       delay: 0.15,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="text-2xl md:text-3xl font-semibold tracking-tight text-white"
+                    className="text-2xl md:text-3xl font-bold tracking-tight text-white"
                   >
                     {exp.role}
                   </motion.h3>
                 </div>
                 {isCurrent && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent-dim border border-accent/20 text-[11px] font-semibold uppercase tracking-wider text-accent">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-[11px] font-semibold uppercase tracking-wider text-cyan-400 shadow-[0_0_12px_rgba(0,242,254,0.3)]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
                     Current
                   </span>
                 )}
               </div>
-              <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
-                <span className="inline-flex items-center gap-1.5 text-white font-medium">
-                  <Briefcase className="w-4 h-4 text-accent" />
+              <div className="flex flex-wrap items-center gap-3 text-sm text-slate-400">
+                <span className="inline-flex items-center gap-1.5 text-white font-semibold">
+                  <Briefcase className="w-4 h-4 text-cyan-400" />
                   {exp.company}
                 </span>
-                <span className="w-1 h-1 rounded-full bg-muted-dark" />
+                <span className="w-1 h-1 rounded-full bg-slate-600" />
                 <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 text-accent" />
+                  <Calendar className="w-4 h-4 text-cyan-400" />
                   {exp.period}
                 </span>
               </div>
             </div>
           </div>
 
-          <p className="text-muted leading-relaxed mb-7 max-w-2xl">
+          <p className="text-slate-300 leading-relaxed mb-7 max-w-2xl">
             {exp.description}
           </p>
 
@@ -222,9 +222,9 @@ const ExperienceCard = ({
             {exp.achievements.map(({ text, icon: Icon }) => (
               <div
                 key={text}
-                className="flex items-start gap-3 text-sm text-muted"
+                className="flex items-start gap-3 text-sm text-slate-300"
               >
-                <div className="p-1 rounded-md bg-accent-dim text-accent mt-0.5 shrink-0">
+                <div className="p-1 rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-400/20 mt-0.5 shrink-0">
                   <Icon className="w-3.5 h-3.5" />
                 </div>
                 <span>{text}</span>
@@ -244,7 +244,7 @@ const ExperienceCard = ({
               <motion.span
                 key={tech}
                 variants={tagItem}
-                className="px-3 py-1 text-xs font-medium rounded-full bg-white/[0.04] border border-white/[0.08] text-muted transition-colors duration-300 hover:text-white hover:border-accent/40"
+                className="px-3 py-1 text-xs font-medium rounded-full bg-white/[0.04] border border-white/10 text-slate-300 transition-all duration-300 hover:text-cyan-300 hover:border-cyan-400/40 hover:bg-cyan-500/10"
               >
                 {tech}
               </motion.span>

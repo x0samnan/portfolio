@@ -9,11 +9,12 @@ interface CosmicSceneProps {
 type MutRef<T> = { current: T };
 
 const PALETTE = {
-  amber: [232, 161, 92] as const,
-  ember: [240, 192, 138] as const,
-  white: [245, 241, 234] as const,
-  ice: [180, 200, 255] as const,
-  quasar: [157, 184, 255] as const,
+  cyan: [0, 242, 254] as const,        // Electric Cyan #00f2fe
+  violet: [121, 40, 202] as const,     // Electric Violet #7928ca
+  lime: [56, 239, 125] as const,       // Neon Lime #38ef7d
+  white: [248, 250, 252] as const,     // Bright white
+  ice: [186, 230, 253] as const,       // Cyan ice #bae6fd
+  quasar: [192, 132, 252] as const,    // Fuchsia glow
 };
 
 const rgba = (c: readonly [number, number, number], a: number) =>
@@ -104,7 +105,7 @@ function drawScene(
   }
   // galactic core
   const coreGrad = ctx.createRadialGradient(gx, gy, 0, gx, gy, gScale * 0.22);
-  coreGrad.addColorStop(0, rgba(PALETTE.ember, 0.22));
+  coreGrad.addColorStop(0, rgba(PALETTE.cyan, 0.25));
   coreGrad.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = coreGrad;
   ctx.beginPath();
@@ -126,7 +127,7 @@ function drawScene(
   // relativistic jet
   const jet = ctx.createLinearGradient(qx, qy - 60, qx, qy + 60);
   jet.addColorStop(0, "rgba(0,0,0,0)");
-  jet.addColorStop(0.5, rgba(PALETTE.quasar, 0.35 * pulse));
+  jet.addColorStop(0.5, rgba(PALETTE.cyan, 0.4 * pulse));
   jet.addColorStop(1, "rgba(0,0,0,0)");
   ctx.strokeStyle = jet;
   ctx.lineWidth = 1.6;
@@ -166,8 +167,8 @@ function drawScene(
     const prev = project(p, a - streak * 0.12);
     const heat = p.heat;
     const col =
-      heat > 0.66 ? PALETTE.white : heat > 0.33 ? PALETTE.ember : PALETTE.amber;
-    const alpha = (0.12 + heat * 0.5) * (far ? 0.55 : 0.9);
+      heat > 0.66 ? PALETTE.cyan : heat > 0.33 ? PALETTE.violet : PALETTE.lime;
+    const alpha = (0.15 + heat * 0.55) * (far ? 0.55 : 0.95);
     ctx.strokeStyle = rgba(col, alpha);
     ctx.lineWidth = p.size;
     ctx.lineCap = "round";
@@ -180,8 +181,8 @@ function drawScene(
 
   // ambient disk glow
   const diskGlow = ctx.createRadialGradient(cx, cy, holeR, cx, cy, rOut);
-  diskGlow.addColorStop(0, rgba(PALETTE.amber, 0.16));
-  diskGlow.addColorStop(0.5, rgba(PALETTE.amber, 0.05));
+  diskGlow.addColorStop(0, rgba(PALETTE.cyan, 0.2));
+  diskGlow.addColorStop(0.5, rgba(PALETTE.violet, 0.08));
   diskGlow.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = diskGlow;
   ctx.beginPath();
@@ -192,8 +193,8 @@ function drawScene(
   // --- Event horizon + photon ring ---
   // gravitational glow behind the horizon
   const halo = ctx.createRadialGradient(cx, cy, holeR * 0.8, cx, cy, holeR * 2.6);
-  halo.addColorStop(0, rgba(PALETTE.ember, 0.35));
-  halo.addColorStop(0.45, rgba(PALETTE.amber, 0.12));
+  halo.addColorStop(0, rgba(PALETTE.violet, 0.4));
+  halo.addColorStop(0.45, rgba(PALETTE.cyan, 0.18));
   halo.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = halo;
   ctx.beginPath();
@@ -201,18 +202,18 @@ function drawScene(
   ctx.fill();
 
   // the black hole itself
-  ctx.fillStyle = "#000000";
+  ctx.fillStyle = "#04060a";
   ctx.beginPath();
   ctx.arc(cx, cy, holeR, 0, Math.PI * 2);
   ctx.fill();
 
   // photon ring
-  ctx.strokeStyle = rgba(PALETTE.ember, 0.9);
+  ctx.strokeStyle = rgba(PALETTE.cyan, 0.95);
   ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.arc(cx, cy, holeR * 1.08, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.strokeStyle = rgba(PALETTE.amber, 0.25);
+  ctx.strokeStyle = rgba(PALETTE.violet, 0.35);
   ctx.lineWidth = 3.5;
   ctx.beginPath();
   ctx.arc(cx, cy, holeR * 1.16, 0, Math.PI * 2);
@@ -240,8 +241,8 @@ function drawScene(
     const tailX = c.x - c.vx * 16;
     const tailY = c.y - c.vy * 16;
     const tail = ctx.createLinearGradient(c.x, c.y, tailX, tailY);
-    tail.addColorStop(0, rgba(PALETTE.white, 0.8 * fade));
-    tail.addColorStop(0.3, rgba(PALETTE.amber, 0.35 * fade));
+    tail.addColorStop(0, rgba(PALETTE.white, 0.9 * fade));
+    tail.addColorStop(0.3, rgba(PALETTE.cyan, 0.4 * fade));
     tail.addColorStop(1, "rgba(0,0,0,0)");
     ctx.strokeStyle = tail;
     ctx.lineWidth = 1.6;

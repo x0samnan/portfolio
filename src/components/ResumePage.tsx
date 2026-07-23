@@ -44,29 +44,29 @@ export default function ResumePage() {
       >
         {/* Section Header */}
         <motion.div variants={itemVariants} className="max-w-2xl mb-16 md:mb-20">
-          <span className="text-xs font-medium uppercase tracking-widest text-accent mb-4 block">
+          <span className="text-xs font-mono font-semibold uppercase tracking-widest text-cyan-400 mb-4 block">
             Resume
           </span>
-          <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-white mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6 font-display">
             A concise overview of{" "}
-            <span className="text-gradient">my journey</span>.
+            <span className="text-gradient-cyber">my journey</span>.
           </h2>
-          <div className="h-px w-24 bg-gradient-to-r from-accent/80 to-transparent" />
+          <div className="h-[2px] w-28 bg-gradient-to-r from-cyan-400 via-violet-500 to-transparent" />
         </motion.div>
 
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Info Card */}
           <motion.div variants={itemVariants} className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <SpotlightCard className="p-6 md:p-8">
-                <div className="w-14 h-14 rounded-2xl bg-accent-dim border border-accent/10 flex items-center justify-center mb-8">
-                  <FileText className="w-7 h-7 text-accent" />
+              <SpotlightCard className="p-6 md:p-8 border-white/10">
+                <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center mb-8">
+                  <FileText className="w-7 h-7 text-cyan-400" />
                 </div>
 
-                <h3 className="text-2xl font-semibold text-white mb-3">
+                <h3 className="text-2xl font-bold text-white mb-3">
                   Download my resume
                 </h3>
-                <p className="text-muted text-sm leading-relaxed mb-8">
+                <p className="text-slate-400 text-sm leading-relaxed mb-8">
                   Grab the PDF version for a complete summary of my skills,
                   experience, and education.
                 </p>
@@ -79,7 +79,7 @@ export default function ResumePage() {
                     ariaLabel="Download resume PDF"
                     className="w-full"
                   >
-                    <span className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-accent px-5 py-3 text-sm font-semibold text-bg transition-shadow duration-300 hover:shadow-glow active:scale-[0.98]">
+                    <span className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-cyan-400 via-cyan-500 to-violet-600 px-5 py-3 text-sm font-bold text-slate-950 transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,242,254,0.4)] active:scale-[0.98]">
                       <span
                         aria-hidden
                         className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
@@ -93,16 +93,16 @@ export default function ResumePage() {
                     onClick={() => setShowPreview(!showPreview)}
                     whileHover={reduced ? {} : { scale: 1.02 }}
                     whileTap={reduced ? {} : { scale: 0.98 }}
-                    className="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-white/[0.04] border border-white/[0.08] text-sm font-medium text-white transition-all duration-300 hover:bg-white/[0.08] hover:border-white/15"
+                    className="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-white/[0.04] border border-white/10 text-sm font-medium text-white transition-all duration-300 hover:bg-white/[0.08] hover:border-cyan-400/30"
                   >
                     {showPreview ? (
                       <>
-                        <EyeOff className="w-4 h-4" />
+                        <EyeOff className="w-4 h-4 text-cyan-400" />
                         Hide Preview
                       </>
                     ) : (
                       <>
-                        <Eye className="w-4 h-4" />
+                        <Eye className="w-4 h-4 text-cyan-400" />
                         Preview Resume
                       </>
                     )}

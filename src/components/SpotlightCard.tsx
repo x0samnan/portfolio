@@ -22,7 +22,7 @@ interface SpotlightCardProps {
 export function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "232,161,92",
+  spotlightColor = "0,242,254",
   sheen = false,
 }: SpotlightCardProps) {
   const ref = useRef<HTMLDivElement>(null);

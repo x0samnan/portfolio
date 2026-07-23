@@ -79,7 +79,7 @@ function FloatingField({
   onChange,
 }: FloatingFieldProps) {
   const fieldClasses =
-    "peer w-full rounded-xl bg-white/[0.04] border border-white/[0.08] px-4 text-white text-sm outline-none transition-all duration-300 placeholder-transparent focus:border-accent/60 focus:bg-white/[0.06] focus:ring-1 focus:ring-accent/25 focus:shadow-glow-sm";
+    "peer w-full rounded-xl bg-white/[0.04] border border-white/10 px-4 text-white text-sm outline-none transition-all duration-300 placeholder-transparent focus:border-cyan-400/60 focus:bg-white/[0.06] focus:ring-1 focus:ring-cyan-400/30 focus:shadow-[0_0_15px_rgba(0,242,254,0.2)]";
   const restTop = textarea
     ? "peer-placeholder-shown:top-6"
     : "peer-placeholder-shown:top-[1.05rem]";
@@ -109,7 +109,7 @@ function FloatingField({
       )}
       <label
         htmlFor={id}
-        className={`pointer-events-none absolute left-4 top-2.5 text-[10px] uppercase tracking-wider text-muted transition-all duration-200 peer-focus:top-2.5 peer-focus:text-[10px] peer-focus:uppercase peer-focus:tracking-wider peer-focus:text-accent ${restTop} peer-placeholder-shown:text-sm peer-placeholder-shown:normal-case peer-placeholder-shown:tracking-normal`}
+        className={`pointer-events-none absolute left-4 top-2.5 text-[10px] uppercase tracking-wider text-slate-400 transition-all duration-200 peer-focus:top-2.5 peer-focus:text-[10px] peer-focus:uppercase peer-focus:tracking-wider peer-focus:text-cyan-400 ${restTop} peer-placeholder-shown:text-sm peer-placeholder-shown:normal-case peer-placeholder-shown:tracking-normal`}
       >
         {label}
       </label>
@@ -137,7 +137,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section-padding relative overflow-hidden">
-      {/* Warm ambient orbs */}
+      {/* Cyan/Violet ambient orbs */}
       {!reduced && (
         <div
           aria-hidden
@@ -146,20 +146,20 @@ export default function Contact() {
         >
           <motion.div
             className="absolute -top-32 right-[-10%] h-96 w-96 rounded-full blur-[110px]"
-            style={{ background: "rgba(232,161,92,0.10)" }}
+            style={{ background: "rgba(0,242,254,0.12)" }}
             animate={{ x: [0, -40, 20, 0], y: [0, 30, -20, 0] }}
             transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.div
             className="absolute bottom-[-15%] left-[-8%] h-80 w-80 rounded-full blur-[100px]"
-            style={{ background: "rgba(212,163,115,0.08)" }}
+            style={{ background: "rgba(121,40,202,0.12)" }}
             animate={{ x: [0, 30, -20, 0], y: [0, -25, 15, 0] }}
             transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
           />
         </div>
       )}
 
-      {/* Dot grid — fades in on scroll, radially masked */}
+      {/* Dot grid */}
       <motion.div
         aria-hidden
         className="pointer-events-none absolute inset-0"
@@ -169,7 +169,7 @@ export default function Contact() {
         transition={{ duration: 1.8, ease: "easeOut" }}
         style={{
           backgroundImage:
-            "radial-gradient(circle, rgba(232,161,92,0.7) 1px, transparent 1px)",
+            "radial-gradient(circle, rgba(0,242,254,0.7) 1px, transparent 1px)",
           backgroundSize: "34px 34px",
           maskImage:
             "radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent)",
@@ -189,18 +189,18 @@ export default function Contact() {
         <div className="max-w-3xl mb-16 md:mb-20">
           <motion.span
             variants={itemVariants}
-            className="text-xs font-medium uppercase tracking-widest text-accent mb-4 block"
+            className="text-xs font-mono font-semibold uppercase tracking-widest text-cyan-400 mb-4 block"
           >
             Contact
           </motion.span>
-          <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-tight text-white mb-6 leading-[1.08]">
+          <h2 className="font-display text-4xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-[1.08]">
             {headlineWords.map((word, i) => (
               <span
                 key={word.text}
                 className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em]"
               >
                 <motion.span
-                  className={`inline-block ${word.gradient ? "text-gradient" : ""}`}
+                  className={`inline-block ${word.gradient ? "text-gradient-cyber" : ""}`}
                   initial={reduced ? false : { y: "115%" }}
                   whileInView={{ y: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
@@ -221,14 +221,14 @@ export default function Contact() {
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="h-px w-24 origin-left bg-gradient-to-r from-accent/80 to-transparent"
+            className="h-[2px] w-28 origin-left bg-gradient-to-r from-cyan-400 via-violet-500 to-transparent"
           />
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Floating info cards */}
           <motion.div variants={itemVariants} className="space-y-5">
-            <p className="text-base md:text-lg text-muted leading-relaxed mb-8">
+            <p className="text-base md:text-lg text-slate-300 leading-relaxed mb-8">
               I'm currently open to freelance projects, full-time opportunities,
               and interesting collaborations. If you have something in mind,
               send me a message and I'll get back to you as soon as I can.
@@ -241,22 +241,22 @@ export default function Contact() {
                     href={link.href}
                     target={link.href.startsWith("mailto") ? undefined : "_blank"}
                     rel={link.href.startsWith("mailto") ? undefined : "noopener noreferrer"}
-                    className="group flex items-center gap-5 p-5 rounded-2xl bg-surface border border-white/[0.08] transition-colors duration-300 hover:border-accent/30 hover:bg-surface-hover"
+                    className="group flex items-center gap-5 p-5 rounded-2xl bg-surface/90 border border-white/10 transition-all duration-300 hover:border-cyan-400/40 hover:bg-surface-hover/90"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-accent-dim border border-accent/10 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
-                      <link.icon className="w-5 h-5 text-accent" />
+                    <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                      <link.icon className="w-5 h-5 text-cyan-400" />
                     </div>
                     <div className="flex-1 min-w-0 transition-transform duration-300 group-hover:translate-x-1">
-                      <p className="text-xs text-muted mb-0.5">{link.label}</p>
-                      <p className="relative inline-block max-w-full text-white font-medium truncate group-hover:text-accent transition-colors">
+                      <p className="text-xs text-slate-400 mb-0.5">{link.label}</p>
+                      <p className="relative inline-block max-w-full text-white font-medium truncate group-hover:text-cyan-300 transition-colors">
                         {link.value}
                         <span
                           aria-hidden
-                          className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-300 ease-out group-hover:scale-x-100"
+                          className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-cyan-400 transition-transform duration-300 ease-out group-hover:scale-x-100"
                         />
                       </p>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-muted transition-all duration-300 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="w-4 h-4 text-slate-400 transition-all duration-300 group-hover:text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 </TiltCard>
               ))}
@@ -265,11 +265,11 @@ export default function Contact() {
 
           {/* Form */}
           <motion.div variants={itemVariants}>
-            <SpotlightCard className="p-6 md:p-8">
+            <SpotlightCard className="p-6 md:p-8 border-white/10">
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="flex items-center gap-2 mb-2">
-                  <MessageSquare className="w-4 h-4 text-accent" />
-                  <span className="text-sm font-medium text-white">
+                  <MessageSquare className="w-4 h-4 text-cyan-400" />
+                  <span className="text-sm font-bold text-white">
                     Send a message
                   </span>
                 </div>
@@ -298,15 +298,15 @@ export default function Contact() {
                   onChange={(v) => setFormData({ ...formData, message: v })}
                 />
 
-                {/* Magnetic submit with shine sweep + success state */}
+                {/* Magnetic submit button */}
                 <MagneticButton
                   strength={0.25}
                   ariaLabel="Send message"
                   className="w-full"
                 >
                   <span
-                    className={`group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-accent px-5 py-3 text-sm font-semibold text-bg transition-all duration-300 hover:shadow-glow active:scale-[0.97] ${
-                      submitted ? "shadow-glow" : ""
+                    className={`group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-cyan-400 via-cyan-500 to-violet-600 px-5 py-3 text-sm font-bold text-slate-950 transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,242,254,0.4)] active:scale-[0.97] ${
+                      submitted ? "shadow-[0_0_30px_rgba(0,242,254,0.4)]" : ""
                     }`}
                   >
                     <span

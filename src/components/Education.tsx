@@ -74,21 +74,21 @@ function OrbitBadge({ reduced }: { reduced: boolean }) {
       className="pointer-events-none absolute -top-6 right-0 hidden lg:block w-44 h-44 select-none"
     >
       {/* Base ring */}
-      <div className="absolute inset-4 rounded-full border border-accent/15" />
+      <div className="absolute inset-4 rounded-full border border-cyan-400/20" />
 
       {/* Counter-rotating dashed ring */}
       <motion.div
-        className="absolute inset-1 rounded-full border border-dashed border-accent/10"
+        className="absolute inset-1 rounded-full border border-dashed border-cyan-400/15"
         animate={reduced ? undefined : { rotate: -360 }}
         transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
       />
 
-      {/* Rotating conic-gradient arc, masked into a ring */}
+      {/* Rotating conic-gradient arc */}
       <motion.div
         className="absolute inset-4 rounded-full"
         style={{
           background:
-            "conic-gradient(from 0deg, transparent 0deg, rgba(232,161,92,0.65) 70deg, transparent 140deg)",
+            "conic-gradient(from 0deg, transparent 0deg, rgba(0,242,254,0.7) 70deg, transparent 140deg)",
           maskImage:
             "radial-gradient(farthest-side, transparent calc(100% - 2.5px), black calc(100% - 1.5px))",
           WebkitMaskImage:
@@ -100,11 +100,11 @@ function OrbitBadge({ reduced }: { reduced: boolean }) {
 
       {/* Floating center emblem */}
       <motion.div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-surface border border-accent/20 flex items-center justify-center shadow-glow"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-surface/90 border border-cyan-400/30 flex items-center justify-center shadow-[0_0_20px_rgba(0,242,254,0.3)]"
         animate={reduced ? undefined : { y: [0, -6, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       >
-        <GraduationCap className="w-5 h-5 text-accent" />
+        <GraduationCap className="w-5 h-5 text-cyan-400" />
       </motion.div>
 
       {/* Orbiting satellite icon */}
@@ -114,11 +114,11 @@ function OrbitBadge({ reduced }: { reduced: boolean }) {
         transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
       >
         <motion.div
-          className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-bg-soft border border-accent/30 flex items-center justify-center"
+          className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-bg-soft border border-cyan-400/40 flex items-center justify-center"
           animate={reduced ? undefined : { rotate: -360 }}
           transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
         >
-          <Award className="w-3.5 h-3.5 text-accent" />
+          <Award className="w-3.5 h-3.5 text-cyan-400" />
         </motion.div>
       </motion.div>
     </div>
@@ -164,19 +164,19 @@ export default function Education() {
       id="academics"
       className="section-padding relative overflow-hidden"
     >
-      {/* subtle warm dot grid */}
+      {/* subtle dot grid */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.03]"
         style={{
           backgroundImage:
-            "radial-gradient(circle, rgba(232,161,92,1) 1px, transparent 1px)",
+            "radial-gradient(circle, rgba(0,242,254,1) 1px, transparent 1px)",
           backgroundSize: "40px 40px",
         }}
       />
 
       {/* Drifting ambient glow */}
       <motion.div
-        className="absolute top-1/4 left-0 w-[30%] h-[45%] rounded-full bg-accent/5 blur-[130px] pointer-events-none"
+        className="absolute top-1/4 left-0 w-[30%] h-[45%] rounded-full bg-cyan-500/10 blur-[130px] pointer-events-none"
         animate={reduced ? undefined : { x: [0, 40, 0], y: [0, 30, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -188,7 +188,7 @@ export default function Education() {
           kicker="Academics"
           title={
             <>
-              A path shaped by <span className="text-gradient">curiosity</span>{" "}
+              A path shaped by <span className="text-gradient-cyber">curiosity</span>{" "}
               and discipline.
             </>
           }
@@ -202,7 +202,7 @@ export default function Education() {
           {/* Animated progress line */}
           <div
             ref={progressRef}
-            className={`absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-accent via-accent/70 to-accent/20 ${
+            className={`absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-cyan-400 via-violet-500 to-transparent ${
               reduced ? "" : "scale-y-0"
             }`}
             style={{ transformOrigin: "top center" }}
@@ -214,9 +214,9 @@ export default function Education() {
               className="relative pl-12 mb-10 last:mb-0"
               style={{ perspective: 1200 }}
             >
-              {/* Node — gently floats in place */}
+              {/* Node */}
               <motion.div
-                className="absolute left-0 top-8 w-[15px] h-[15px] rounded-full border-2 border-accent bg-bg shadow-glow z-10"
+                className="absolute left-0 top-8 w-[15px] h-[15px] rounded-full border-2 border-cyan-400 bg-bg shadow-[0_0_15px_rgba(0,242,254,0.4)] z-10"
                 animate={reduced ? undefined : { y: [0, -4, 0] }}
                 transition={{
                   duration: 3.2,
@@ -226,7 +226,7 @@ export default function Education() {
                 }}
               />
 
-              {/* Depth entrance: flips up from below with perspective */}
+              {/* Depth entrance */}
               <motion.div
                 initial={
                   reduced
@@ -266,12 +266,12 @@ interface EducationCardProps {
 
 function EducationCard({ edu, index, reduced }: EducationCardProps) {
   return (
-    <SpotlightCard className="p-6 md:p-8 [transform-style:preserve-3d]">
+    <SpotlightCard className="p-6 md:p-8 [transform-style:preserve-3d] border-white/10 hover:border-cyan-400/40">
       <div className="relative z-10 [transform:translateZ(24px)]">
         <div className="flex items-start justify-between gap-4 mb-5">
           {/* Floating icon badge */}
           <motion.div
-            className="w-11 h-11 rounded-xl bg-accent-dim border border-accent/10 flex items-center justify-center [transform:translateZ(16px)]"
+            className="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center [transform:translateZ(16px)]"
             animate={reduced ? undefined : { y: [0, -3, 0] }}
             transition={{
               duration: 3.6,
@@ -280,32 +280,32 @@ function EducationCard({ edu, index, reduced }: EducationCardProps) {
               delay: index * 0.5,
             }}
           >
-            <GraduationCap className="w-5 h-5 text-accent" />
+            <GraduationCap className="w-5 h-5 text-cyan-400" />
           </motion.div>
           <span className="text-5xl font-bold text-white/[0.04] select-none leading-none [transform:translateZ(10px)]">
             0{index + 1}
           </span>
         </div>
 
-        <h3 className="text-xl md:text-2xl font-semibold text-white mb-1.5">
+        <h3 className="text-xl md:text-2xl font-bold text-white mb-1.5">
           {edu.degree}
         </h3>
-        <p className="text-sm text-muted mb-5">{edu.institution}</p>
+        <p className="text-sm text-slate-400 mb-5">{edu.institution}</p>
 
-        <div className="flex flex-wrap items-center gap-3 text-sm text-muted mb-5">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">
-            <MapPin className="w-3.5 h-3.5" />
+        <div className="flex flex-wrap items-center gap-3 text-sm text-slate-400 mb-5">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10">
+            <MapPin className="w-3.5 h-3.5 text-cyan-400" />
             {edu.location}
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">
-            <Calendar className="w-3.5 h-3.5" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10">
+            <Calendar className="w-3.5 h-3.5 text-cyan-400" />
             {edu.period}
           </span>
         </div>
 
         <div className="flex items-center gap-2 text-sm text-white mb-5">
-          <Award className="w-4 h-4 text-accent" />
-          <span>{edu.gpa}</span>
+          <Award className="w-4 h-4 text-cyan-400" />
+          <span className="font-medium">{edu.gpa}</span>
         </div>
 
         {reduced ? (
@@ -313,9 +313,9 @@ function EducationCard({ edu, index, reduced }: EducationCardProps) {
             {edu.highlights.map((highlight) => (
               <li
                 key={highlight}
-                className="flex items-start gap-3 text-sm text-muted"
+                className="flex items-start gap-3 text-sm text-slate-300"
               >
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
                 {highlight}
               </li>
             ))}
@@ -332,9 +332,9 @@ function EducationCard({ edu, index, reduced }: EducationCardProps) {
               <li key={highlight} className="overflow-hidden">
                 <motion.span
                   variants={lineVariants}
-                  className="flex items-start gap-3 text-sm text-muted will-change-transform"
+                  className="flex items-start gap-3 text-sm text-slate-300 will-change-transform"
                 >
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
                   {highlight}
                 </motion.span>
               </li>

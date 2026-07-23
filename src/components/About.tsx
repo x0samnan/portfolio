@@ -47,7 +47,7 @@ const AnimatedCounter = ({ value, suffix = "" }: AnimatedCounterProps) => {
   return (
     <span ref={ref} className="tabular-nums">
       <motion.span>{rounded}</motion.span>
-      {suffix && <span className="text-accent">{suffix}</span>}
+      {suffix && <span className="text-cyan-400">{suffix}</span>}
     </span>
   );
 };
@@ -83,7 +83,7 @@ const pillItem: Variants = {
 };
 
 const pillClass =
-  "pill gap-2.5 py-2.5 cursor-default transition-all duration-300 hover:bg-accent-dim hover:shadow-glow-sm";
+  "pill gap-2.5 py-2.5 cursor-default transition-all duration-300 hover:bg-cyan-500/10 hover:border-cyan-400/40 hover:text-cyan-300 hover:shadow-[0_0_15px_rgba(0,242,254,0.2)]";
 
 const About = () => {
   const reduced = useReducedMotion();
@@ -108,10 +108,10 @@ const About = () => {
       ref={sectionRef}
       className="section-padding relative overflow-hidden"
     >
-      {/* Ambient warm glow — slowest parallax layer */}
+      {/* Ambient cyan/violet glow */}
       <motion.div
         style={reduced ? undefined : { y: glowY }}
-        className="absolute top-[15%] left-0 w-[40%] h-[60%] rounded-full bg-accent/5 blur-[140px] pointer-events-none"
+        className="absolute top-[15%] left-0 w-[40%] h-[60%] rounded-full bg-cyan-500/10 blur-[140px] pointer-events-none"
       />
 
       <div className="container-main relative">
@@ -120,7 +120,7 @@ const About = () => {
           title={
             <>
               From the Himalayas{" "}
-              <span className="text-gradient">to the world.</span>
+              <span className="text-gradient-cyber">to the world.</span>
             </>
           }
         />
@@ -135,12 +135,12 @@ const About = () => {
             <WordReveal
               text="I'm Samnan Siddique, Co-Founder and Managing Director of Everlabs Global — a tech and creative agency rooted in the resilience of the Himalayas. We help ambitious brands, especially in fashion, scale into global powerhouses."
               accentWords={["Everlabs", "Global"]}
-              className="text-2xl md:text-4xl font-medium leading-snug md:leading-snug tracking-tight text-cream mb-8"
+              className="text-2xl md:text-4xl font-medium leading-snug md:leading-snug tracking-tight text-white mb-8"
             />
             <WordReveal
               text="Scaling a brand takes more than code. It takes visibility and efficiency. That's why I built Everlabs as a one-stop growth partner: robust engineering, AI-powered automation, and cinematic creative direction — all under one roof."
               accentWords={["engineering", "automation", "cinematic"]}
-              className="text-lg md:text-2xl leading-relaxed text-muted"
+              className="text-lg md:text-2xl leading-relaxed text-slate-400"
             />
           </motion.div>
 
@@ -150,7 +150,7 @@ const About = () => {
             className="lg:col-span-5"
           >
             <Reveal delay={0.15} y={32}>
-              <SpotlightCard className="p-7 md:p-9">
+              <SpotlightCard className="p-7 md:p-9 border-cyan-500/20">
                 {/* Slow orbiting dashed ring — pure decoration */}
                 {!reduced && (
                   <motion.div
@@ -161,28 +161,28 @@ const About = () => {
                       repeat: Infinity,
                       ease: "linear",
                     }}
-                    className="absolute -top-20 -right-20 w-56 h-56 rounded-full border border-dashed border-accent/15 pointer-events-none"
+                    className="absolute -top-20 -right-20 w-56 h-56 rounded-full border border-dashed border-cyan-400/20 pointer-events-none"
                   />
                 )}
 
-                <p className="font-display text-6xl md:text-7xl leading-none mb-6 select-none text-gradient">
+                <p className="font-display text-6xl md:text-7xl font-bold leading-none mb-6 select-none text-gradient-cyber">
                   SS
                 </p>
-                <p className="text-xl font-medium text-cream">
+                <p className="text-xl font-bold text-white">
                   Samnan Siddique
                 </p>
-                <p className="text-sm text-muted mt-1">
+                <p className="text-sm text-slate-400 mt-1">
                   Co-Founder &amp; Managing Director
                 </p>
-                <p className="text-sm text-accent">Everlabs Global</p>
+                <p className="text-sm font-semibold text-cyan-400">Everlabs Global</p>
 
-                <div className="h-px w-full bg-gradient-to-r from-accent/40 to-transparent my-6" />
+                <div className="h-px w-full bg-gradient-to-r from-cyan-400/40 via-violet-500/40 to-transparent my-6" />
 
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-accent-dim text-accent">
+                  <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-400/20">
                     <MapPin className="w-4 h-4" />
                   </div>
-                  <span className="text-sm text-muted">
+                  <span className="text-sm text-slate-300">
                     Based in Nepal, working worldwide
                   </span>
                 </div>
@@ -198,15 +198,15 @@ const About = () => {
         >
           {stats.map(({ icon: Icon, label, value, suffix }, i) => (
             <Reveal key={label} delay={i * 0.08} y={24} className="h-full">
-              <SpotlightCard className="h-full p-6 md:p-8 flex flex-col justify-between gap-6 group">
-                <div className="w-11 h-11 rounded-xl bg-accent-dim border border-accent/10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                  <Icon className="w-5 h-5 text-accent" />
+              <SpotlightCard className="h-full p-6 md:p-8 flex flex-col justify-between gap-6 group border-white/10 hover:border-cyan-400/40">
+                <div className="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                  <Icon className="w-5 h-5 text-cyan-400" />
                 </div>
                 <div>
-                  <p className="text-3xl md:text-4xl font-semibold text-cream mb-1">
+                  <p className="text-3xl md:text-4xl font-bold text-white mb-1">
                     <AnimatedCounter value={value} suffix={suffix} />
                   </p>
-                  <p className="text-sm text-muted">{label}</p>
+                  <p className="text-sm text-slate-400">{label}</p>
                 </div>
               </SpotlightCard>
             </Reveal>
@@ -215,15 +215,15 @@ const About = () => {
 
         {/* Core strengths — spotlight card with magnetic, staggered pills */}
         <Reveal delay={0.15} y={24}>
-          <SpotlightCard className="p-6 md:p-8">
-            <h3 className="text-lg font-medium text-cream mb-5 relative">
+          <SpotlightCard className="p-6 md:p-8 border-white/10">
+            <h3 className="text-lg font-bold text-white mb-5 relative">
               Core strengths
             </h3>
             {reduced ? (
               <div className="flex flex-wrap gap-3 relative">
                 {skills.map(({ name, icon: Icon }) => (
                   <div key={name} className={pillClass}>
-                    <Icon className="w-4 h-4 text-accent" />
+                    <Icon className="w-4 h-4 text-cyan-400" />
                     {name}
                   </div>
                 ))}
@@ -243,7 +243,7 @@ const About = () => {
                       whileHover={{ y: -3 }}
                       className={pillClass}
                     >
-                      <Icon className="w-4 h-4 text-accent" />
+                      <Icon className="w-4 h-4 text-cyan-400" />
                       {name}
                     </motion.div>
                   </Magnetic>

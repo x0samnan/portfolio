@@ -92,29 +92,29 @@ void main() {
   float wisps = smoothstep(0.45, 0.75, n2);
 
   float mouseDist = distance(uv, uMouse);
-  float mouseGlow = smoothstep(0.45, 0.0, mouseDist) * 0.10;
+  float mouseGlow = smoothstep(0.45, 0.0, mouseDist) * 0.18;
 
-  // Deep space palette: near-black void + amber accretion + cool nebula
-  vec3 bg = vec3(0.028, 0.027, 0.035);
-  vec3 amber = vec3(0.910, 0.631, 0.361);
-  vec3 nebula = vec3(0.180, 0.230, 0.420);
-  vec3 ember = vec3(0.941, 0.753, 0.541);
+  // Ultra-dark obsidian void base + Electric Cyan + Violet + Lime accents
+  vec3 bg = vec3(0.027, 0.035, 0.055);
+  vec3 cyan = vec3(0.0, 0.949, 0.996);       // #00f2fe
+  vec3 violet = vec3(0.475, 0.157, 0.792);     // #7928ca
+  vec3 lime = vec3(0.220, 0.937, 0.490);       // #38ef7d
 
   vec3 color = bg;
-  color += nebula * cloud * 0.10;
-  color += nebula * n3 * 0.03;
-  color += amber * wisps * 0.045;
-  color += amber * mouseGlow;
+  color += violet * cloud * 0.14;
+  color += cyan * wisps * 0.08;
+  color += lime * n3 * 0.02;
+  color += cyan * mouseGlow;
 
   // Two parallax star layers with subtle pointer drift
   vec2 drift = vec2(t * 0.15, t * 0.05);
   float starsNear = starLayer(uv + drift * 0.02 + uMouse * 0.01, 26.0, uTime);
   float starsFar = starLayer(uv - drift * 0.01, 54.0, uTime * 0.7);
-  color += ember * starsNear * 0.55;
-  color += vec3(0.75, 0.82, 1.0) * starsFar * 0.4;
+  color += cyan * starsNear * 0.65;
+  color += vec3(0.85, 0.75, 1.0) * starsFar * 0.5;
 
   float vignette = 1.0 - smoothstep(0.4, 1.3, length(uv - 0.5) * 1.5);
-  color *= 0.85 + 0.15 * vignette;
+  color *= 0.82 + 0.18 * vignette;
 
   gl_FragColor = vec4(color, 1.0);
 }

@@ -24,8 +24,9 @@ import { usePointerCoarse } from "../hooks/usePointerCoarse";
 /** Mutable ref shared with the R3F render loop (no react re-renders). */
 type MutRef<T> = { current: T };
 
-const DIM = new THREE.Color("#6e523a"); // deep bronze
-const BRIGHT = new THREE.Color("#e8a15c"); // warm amber accent
+const DIM = new THREE.Color("#1e293b"); // deep slate
+const BRIGHT = new THREE.Color("#00f2fe"); // electric cyan accent
+const VIOLET = new THREE.Color("#7928ca"); // electric violet accent
 const tmpColor = new THREE.Color();
 
 const RING_RADII = [1.6, 2.3, 3.1] as const;
@@ -58,18 +59,18 @@ function OrbitRing({
       const p = progress.current;
       tmpColor.copy(DIM).lerp(BRIGHT, 0.2 + p * 0.7);
       matRef.current.color.copy(tmpColor);
-      matRef.current.opacity = 0.1 + p * 0.16;
+      matRef.current.opacity = 0.15 + p * 0.22;
     }
   });
 
   return (
     <mesh rotation={[Math.PI / 2, 0, 0]}>
-      <torusGeometry args={[radius, 0.008, 8, 160]} />
+      <torusGeometry args={[radius, 0.009, 8, 160]} />
       <meshBasicMaterial
         ref={matRef}
         transparent
-        opacity={0.1}
-        color="#6e523a"
+        opacity={0.15}
+        color="#00f2fe"
       />
     </mesh>
   );
@@ -100,16 +101,16 @@ function Planet({
     mesh.scale.setScalar(spec.scale * (1 + p * 0.4));
 
     if (matRef.current) {
-      tmpColor.copy(DIM).lerp(BRIGHT, 0.45 + p * 0.55);
+      tmpColor.copy(VIOLET).lerp(BRIGHT, 0.45 + p * 0.55);
       matRef.current.color.copy(tmpColor);
-      matRef.current.opacity = 0.55 + p * 0.35;
+      matRef.current.opacity = 0.65 + p * 0.35;
     }
   });
 
   return (
     <mesh ref={meshRef}>
       <sphereGeometry args={[1, 20, 20]} />
-      <meshBasicMaterial ref={matRef} transparent opacity={0.55} color="#d4a373" />
+      <meshBasicMaterial ref={matRef} transparent opacity={0.65} color="#00f2fe" />
     </mesh>
   );
 }
@@ -147,10 +148,10 @@ function OrbitalSystem({
       {PLANETS.map((spec, i) => (
         <Planet key={i} spec={spec} progress={progress} animated={animated} />
       ))}
-      {/* dim core star at the center of the system */}
+      {/* glowing cyan/violet core star at the center */}
       <mesh>
         <sphereGeometry args={[0.34, 24, 24]} />
-        <meshBasicMaterial color="#f0c08a" transparent opacity={0.5} />
+        <meshBasicMaterial color="#00f2fe" transparent opacity={0.6} />
       </mesh>
     </group>
   );
@@ -194,7 +195,7 @@ export const ScrollScene = memo(function ScrollScene() {
   return (
     <div
       aria-hidden
-      className="fixed inset-0 -z-10 pointer-events-none opacity-70"
+      className="fixed inset-0 -z-10 pointer-events-none opacity-80"
       style={{ contain: "paint layout" }}
     >
       <Canvas
@@ -208,29 +209,29 @@ export const ScrollScene = memo(function ScrollScene() {
         frameloop={animated ? "always" : "demand"}
         performance={{ min: 0.5 }}
       >
-        <fog attach="fog" args={["#0c0a09", 7, 16]} />
+        <fog attach="fog" args={["#07090e", 7, 16]} />
 
         <CameraRig progress={progress} />
 
         <OrbitalSystem progress={progress} animated={animated} />
 
-        {/* Starfields: warm + cool layers */}
+        {/* Starfields: Cyan + Violet layers */}
         <Sparkles
-          count={coarse ? 40 : 110}
+          count={coarse ? 40 : 120}
           scale={[14, 9, 8]}
-          size={2}
+          size={2.2}
           speed={animated ? 0.35 : 0}
-          color="#e8a15c"
-          opacity={0.5}
+          color="#00f2fe"
+          opacity={0.6}
           noise={2}
         />
         <Sparkles
-          count={coarse ? 30 : 80}
+          count={coarse ? 30 : 90}
           scale={[16, 10, 9]}
-          size={1.6}
+          size={1.8}
           speed={animated ? 0.2 : 0}
-          color="#b4c8ff"
-          opacity={0.4}
+          color="#7928ca"
+          opacity={0.5}
           noise={3}
         />
       </Canvas>

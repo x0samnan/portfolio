@@ -165,7 +165,7 @@ const Navbar = () => {
         {/* hairline accent that fades in once scrolled */}
         <span
           aria-hidden
-          className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent transition-opacity duration-500 ${
+          className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent transition-opacity duration-500 ${
             scrolled ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -181,9 +181,9 @@ const Navbar = () => {
               onClick={() => handleNavClick("home")}
               strength={0.3}
               ariaLabel="Back to top"
-              className="font-display text-lg md:text-xl font-semibold tracking-tight text-cream hover:text-accent transition-colors"
+              className="font-display text-lg md:text-xl font-bold tracking-tight text-white hover:text-cyan-300 transition-colors"
             >
-              Samnan<span className="text-accent">.</span>
+              Samnan<span className="text-cyan-400">.</span>
             </MagneticButton>
 
             {/* Desktop Menu */}
@@ -196,18 +196,18 @@ const Navbar = () => {
                     onClick={() => handleNavClick(item.id)}
                     strength={0.25}
                     className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-full ${
-                      active ? "text-cream" : "text-muted hover:text-cream"
+                      active ? "text-cyan-300" : "text-slate-400 hover:text-white"
                     }`}
                   >
                     <span className="relative z-10">{item.label}</span>
                     {active &&
                       (reduced ? (
-                        <span className="absolute inset-0 rounded-full bg-cream/[0.06] border border-cream/[0.08]" />
+                        <span className="absolute inset-0 rounded-full bg-cyan-500/10 border border-cyan-400/30" />
                       ) : (
                         <motion.span
                           layoutId="nav-active-pill"
                           transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-cream/[0.06] border border-cream/[0.08]"
+                          className="absolute inset-0 rounded-full bg-cyan-500/10 border border-cyan-400/30 shadow-[0_0_15px_rgba(0,242,254,0.2)]"
                         />
                       ))}
                   </MagneticButton>
