@@ -4,7 +4,7 @@
  * Fixed-position, pointer-events-none react-three-fiber canvas that sits
  * behind the page content (between the Atmosphere background layers and
  * the sections). Overall page scroll progress (hero → footer) drives:
- *   - rotation / drift of a wireframe torus-knot + icosahedron satellites
+ *   - rotation / drift of a tilted orbital ring system + planet satellites
  *   - color intensity shift (dim bronze → bright amber)
  *   - a subtle camera pull-in
  *
@@ -28,66 +28,60 @@ const DIM = new THREE.Color("#6e523a"); // deep bronze
 const BRIGHT = new THREE.Color("#e8a15c"); // warm amber accent
 const tmpColor = new THREE.Color();
 
-/** Central wireframe torus-knot — rotates, drifts and brightens with scroll. */
-function WireKnot({
+const RING_RADII = [1.6, 2.3, 3.1] as const;
+
+type PlanetSpec = {
+  ring: number;
+  speed: number;
+  phase: number;
+  scale: number;
+};
+
+const PLANETS: PlanetSpec[] = [
+  { ring: 0, speed: 0.5, phase: 0.4, scale: 0.09 },
+  { ring: 1, speed: -0.32, phase: 2.2, scale: 0.14 },
+  { ring: 2, speed: 0.2, phase: 4.4, scale: 0.11 },
+];
+
+/** Thin orbital ring — brightens with scroll. */
+function OrbitRing({
+  radius,
   progress,
-  animated,
 }: {
+  radius: number;
   progress: MutRef<number>;
-  animated: boolean;
 }) {
-  const meshRef = useRef<THREE.Mesh>(null);
   const matRef = useRef<THREE.MeshBasicMaterial>(null);
 
-  useFrame((state) => {
-    const mesh = meshRef.current;
-    if (!mesh) return;
-    const p = progress.current;
-
-    if (animated) {
-      const t = state.clock.elapsedTime;
-      mesh.rotation.x = t * 0.12 + p * 1.6;
-      mesh.rotation.y = t * 0.18 + p * 2.4;
-      mesh.position.x = Math.cos(t * 0.3) * 0.3;
-      mesh.position.y = Math.sin(t * 0.4) * 0.25 - p * 1.2;
-    } else {
-      mesh.rotation.set(0.5, 0.9, 0);
-      mesh.position.set(0, 0, 0);
-    }
-    mesh.scale.setScalar(1 + p * 0.35);
-
+  useFrame(() => {
     if (matRef.current) {
-      tmpColor.copy(DIM).lerp(BRIGHT, 0.25 + p * 0.75);
+      const p = progress.current;
+      tmpColor.copy(DIM).lerp(BRIGHT, 0.2 + p * 0.7);
       matRef.current.color.copy(tmpColor);
-      matRef.current.opacity = 0.14 + p * 0.2;
+      matRef.current.opacity = 0.1 + p * 0.16;
     }
   });
 
   return (
-    <mesh ref={meshRef}>
-      <torusKnotGeometry args={[1.5, 0.42, 160, 20]} />
+    <mesh rotation={[Math.PI / 2, 0, 0]}>
+      <torusGeometry args={[radius, 0.008, 8, 160]} />
       <meshBasicMaterial
         ref={matRef}
-        wireframe
         transparent
-        opacity={0.14}
+        opacity={0.1}
         color="#6e523a"
       />
     </mesh>
   );
 }
 
-/** Small wireframe icosahedron satellite drifting around the knot. */
-function WireShape({
-  position,
-  scale,
-  drift,
+/** Small planet satellite orbiting its ring. */
+function Planet({
+  spec,
   progress,
   animated,
 }: {
-  position: [number, number, number];
-  scale: number;
-  drift: number;
+  spec: PlanetSpec;
   progress: MutRef<number>;
   animated: boolean;
 }) {
@@ -98,33 +92,67 @@ function WireShape({
     const mesh = meshRef.current;
     if (!mesh) return;
     const p = progress.current;
-
-    if (animated) {
-      const t = state.clock.elapsedTime;
-      mesh.rotation.x = t * 0.1 * drift + p * drift;
-      mesh.rotation.y = t * 0.14 * drift + p * drift * 1.4;
-      mesh.position.y =
-        position[1] + Math.sin(t * 0.5 + drift) * 0.3 + p * drift * 2.0;
-    }
+    const r = RING_RADII[spec.ring];
+    const a = animated
+      ? state.clock.elapsedTime * spec.speed + spec.phase + p * spec.speed * 4
+      : spec.phase;
+    mesh.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
+    mesh.scale.setScalar(spec.scale * (1 + p * 0.4));
 
     if (matRef.current) {
-      tmpColor.copy(DIM).lerp(BRIGHT, 0.2 + p * 0.6);
+      tmpColor.copy(DIM).lerp(BRIGHT, 0.45 + p * 0.55);
       matRef.current.color.copy(tmpColor);
-      matRef.current.opacity = 0.1 + p * 0.14;
+      matRef.current.opacity = 0.55 + p * 0.35;
     }
   });
 
   return (
-    <mesh ref={meshRef} position={position} scale={scale} rotation={[0.6, 0.4, 0]}>
-      <icosahedronGeometry args={[1, 0]} />
-      <meshBasicMaterial
-        ref={matRef}
-        wireframe
-        transparent
-        opacity={0.1}
-        color="#6e523a"
-      />
+    <mesh ref={meshRef}>
+      <sphereGeometry args={[1, 20, 20]} />
+      <meshBasicMaterial ref={matRef} transparent opacity={0.55} color="#d4a373" />
     </mesh>
+  );
+}
+
+/** The whole tilted orbital system — drifts and rotates with time + scroll. */
+function OrbitalSystem({
+  progress,
+  animated,
+}: {
+  progress: MutRef<number>;
+  animated: boolean;
+}) {
+  const groupRef = useRef<THREE.Group>(null);
+
+  useFrame((state) => {
+    const g = groupRef.current;
+    if (!g) return;
+    const p = progress.current;
+    if (animated) {
+      const t = state.clock.elapsedTime;
+      g.rotation.z = t * 0.05 + p * 1.1;
+      g.position.x = Math.cos(t * 0.25) * 0.25;
+      g.position.y = Math.sin(t * 0.35) * 0.2 - p * 1.1;
+    } else {
+      g.position.set(0, 0, 0);
+    }
+    g.scale.setScalar(0.9 + p * 0.3);
+  });
+
+  return (
+    <group ref={groupRef} rotation={[0.62, 0, 0.18]}>
+      {RING_RADII.map((r) => (
+        <OrbitRing key={r} radius={r} progress={progress} />
+      ))}
+      {PLANETS.map((spec, i) => (
+        <Planet key={i} spec={spec} progress={progress} animated={animated} />
+      ))}
+      {/* dim core star at the center of the system */}
+      <mesh>
+        <sphereGeometry args={[0.34, 24, 24]} />
+        <meshBasicMaterial color="#f0c08a" transparent opacity={0.5} />
+      </mesh>
+    </group>
   );
 }
 
@@ -184,22 +212,9 @@ export const ScrollScene = memo(function ScrollScene() {
 
         <CameraRig progress={progress} />
 
-        <WireKnot progress={progress} animated={animated} />
-        <WireShape
-          position={[-3.6, 1.4, -2]}
-          scale={0.9}
-          drift={1}
-          progress={progress}
-          animated={animated}
-        />
-        <WireShape
-          position={[3.8, -1.2, -3]}
-          scale={1.2}
-          drift={-1}
-          progress={progress}
-          animated={animated}
-        />
+        <OrbitalSystem progress={progress} animated={animated} />
 
+        {/* Starfields: warm + cool layers */}
         <Sparkles
           count={coarse ? 40 : 110}
           scale={[14, 9, 8]}
@@ -208,6 +223,15 @@ export const ScrollScene = memo(function ScrollScene() {
           color="#e8a15c"
           opacity={0.5}
           noise={2}
+        />
+        <Sparkles
+          count={coarse ? 30 : 80}
+          scale={[16, 10, 9]}
+          size={1.6}
+          speed={animated ? 0.2 : 0}
+          color="#b4c8ff"
+          opacity={0.4}
+          noise={3}
         />
       </Canvas>
     </div>

@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Github, Linkedin, Mail, ArrowDown, Code2 } from "lucide-react";
-import HeroScene from "./HeroScene";
+import CosmicScene from "./CosmicScene";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
 interface KineticHeadingProps {
@@ -57,6 +57,27 @@ const KineticHeading = ({
         </span>
       ))}
     </h1>
+  );
+};
+
+/** Ticking mission-elapsed clock for the HUD (starts at 00:00:00 on mount). */
+const MissionClock = ({ reduced }: { reduced: boolean }) => {
+  const [elapsed, setElapsed] = useState(0);
+
+  useEffect(() => {
+    if (reduced) return;
+    const id = setInterval(() => setElapsed((e) => e + 1), 1000);
+    return () => clearInterval(id);
+  }, [reduced]);
+
+  const hh = String(Math.floor(elapsed / 3600)).padStart(2, "0");
+  const mm = String(Math.floor((elapsed % 3600) / 60)).padStart(2, "0");
+  const ss = String(elapsed % 60).padStart(2, "0");
+
+  return (
+    <span className="tabular-nums text-cream-dim">
+      {hh}:{mm}:{ss}
+    </span>
   );
 };
 
@@ -252,18 +273,49 @@ const Hero = () => {
             </motion.div>
           </div>
 
-          {/* Right: 3D hero element */}
+          {/* Right: cosmic scene — black hole, comets, quasar, starfield */}
           <motion.div
             variants={itemVariants}
             style={{ y: sceneY }}
             className="order-1 lg:order-2 relative h-[340px] sm:h-[420px] lg:h-[580px] w-full"
           >
-            {/* Warm halo behind the scene */}
+            {/* Accretion glow behind the scene */}
             <div
               aria-hidden
               className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(232,161,92,0.12),transparent_60%)] blur-2xl"
             />
-            <HeroScene reducedMotion={reduced} />
+            <CosmicScene reducedMotion={reduced} />
+
+            {/* HUD telemetry frame */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 select-none font-mono text-[10px] uppercase tracking-[0.2em] text-muted"
+            >
+              {/* Corner brackets */}
+              <span className="absolute top-0 left-0 h-4 w-4 border-t border-l border-cream/25" />
+              <span className="absolute top-0 right-0 h-4 w-4 border-t border-r border-cream/25" />
+              <span className="absolute bottom-0 left-0 h-4 w-4 border-b border-l border-cream/25" />
+              <span className="absolute bottom-0 right-0 h-4 w-4 border-b border-r border-cream/25" />
+
+              <span className="absolute top-2 left-6 hidden sm:block">
+                Schwarzschild // Accretion Disk
+              </span>
+              <span className="absolute top-2 right-6 text-accent/80">
+                Gargantua-1 · 10⁸ M☉
+              </span>
+
+              <div className="absolute bottom-2 left-6 hidden md:block space-y-1 leading-relaxed">
+                <p>Observer distance — 6.2 AU</p>
+                <p>Disk inclination — 67°</p>
+                <p>Geodesic steps — 4096</p>
+              </div>
+
+              <div className="absolute bottom-2 right-6 flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
+                <span className="hidden sm:inline">Mission elapsed</span>
+                <MissionClock reduced={reduced} />
+              </div>
+            </div>
           </motion.div>
         </div>
       </motion.div>

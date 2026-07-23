@@ -19,7 +19,7 @@ varying vec2 vUv;
 // Simplex noise functions
 vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
 vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
-vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec4 mod289(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
 vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
 vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
 
@@ -62,34 +62,56 @@ float fbm(vec2 p) {
   return value;
 }
 
+float hash21(vec2 p) {
+  p = fract(p * vec2(234.34, 435.345));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+
+// One twinkling star per grid cell.
+float starLayer(vec2 uv, float scale, float t) {
+  vec2 gv = fract(uv * scale) - 0.5;
+  vec2 id = floor(uv * scale);
+  float h = hash21(id);
+  vec2 offs = vec2(hash21(id + 1.3), hash21(id + 2.7)) - 0.5;
+  float d = length(gv - offs * 0.7);
+  float twinkle = 0.5 + 0.5 * sin(t * (0.6 + h * 2.4) + h * 6.2831);
+  return smoothstep(0.06, 0.0, d) * step(0.82, h) * twinkle;
+}
+
 void main() {
   vec2 uv = vUv;
   float t = uTime * 0.08;
 
+  // Slow drifting nebula clouds
   float n1 = fbm(uv * 2.5 + vec2(t * 0.3, t * 0.2));
   float n2 = fbm(uv * 4.0 - vec2(t * 0.2, t * 0.4));
   float n3 = snoise(uv * 6.0 + t * 0.1);
 
-  float contour = smoothstep(0.35, 0.45, abs(n1));
-  float flow = smoothstep(0.55, 0.65, n2);
-
-  vec2 grid = abs(fract(uv * 24.0 + n3 * 0.08) - 0.5);
-  float mesh = 1.0 - smoothstep(0.0, 0.015, min(grid.x, grid.y));
+  float cloud = smoothstep(0.1, 0.8, n1);
+  float wisps = smoothstep(0.45, 0.75, n2);
 
   float mouseDist = distance(uv, uMouse);
-  float mouseGlow = smoothstep(0.45, 0.0, mouseDist) * 0.12;
+  float mouseGlow = smoothstep(0.45, 0.0, mouseDist) * 0.10;
 
-  // Warm near-black charcoal + amber/copper palette (#0c0a09 / #e8a15c)
-  vec3 bg = vec3(0.047, 0.039, 0.035);
-  vec3 accent = vec3(0.910, 0.631, 0.361);
-  vec3 dim = vec3(0.110, 0.066, 0.032);
+  // Deep space palette: near-black void + amber accretion + cool nebula
+  vec3 bg = vec3(0.028, 0.027, 0.035);
+  vec3 amber = vec3(0.910, 0.631, 0.361);
+  vec3 nebula = vec3(0.180, 0.230, 0.420);
+  vec3 ember = vec3(0.941, 0.753, 0.541);
 
   vec3 color = bg;
-  color += dim * n1;
-  color += accent * (1.0 - contour) * 0.038;
-  color += accent * flow * 0.028;
-  color += accent * mesh * 0.045;
-  color += accent * mouseGlow;
+  color += nebula * cloud * 0.10;
+  color += nebula * n3 * 0.03;
+  color += amber * wisps * 0.045;
+  color += amber * mouseGlow;
+
+  // Two parallax star layers with subtle pointer drift
+  vec2 drift = vec2(t * 0.15, t * 0.05);
+  float starsNear = starLayer(uv + drift * 0.02 + uMouse * 0.01, 26.0, uTime);
+  float starsFar = starLayer(uv - drift * 0.01, 54.0, uTime * 0.7);
+  color += ember * starsNear * 0.55;
+  color += vec3(0.75, 0.82, 1.0) * starsFar * 0.4;
 
   float vignette = 1.0 - smoothstep(0.4, 1.3, length(uv - 0.5) * 1.5);
   color *= 0.85 + 0.15 * vignette;
