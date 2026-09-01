@@ -7,37 +7,41 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Deep obsidian void base
+        // Onyx Cyber System — pure zinc-blacks, no blue tint
+        onyx: {
+          DEFAULT: '#030303',
+          soft: '#09090b',
+          surface: '#121212',
+          raised: '#18181b',
+        },
+        // legacy aliases (bg / bg-soft) kept for older components
         bg: {
-          DEFAULT: '#07090e',
-          soft: '#0e111a',
+          DEFAULT: '#030303',
+          soft: '#09090b',
         },
         surface: {
-          DEFAULT: '#141724',
-          hover: '#1c2236',
+          DEFAULT: '#121212',
+          hover: '#18181b',
         },
-        // Electric Cyan & Violet Accents
         accent: {
-          DEFAULT: '#00f2fe',
-          soft: '#4facfe',
-          secondary: '#7928ca',
-          lime: '#38ef7d',
-          dim: 'rgba(0, 242, 254, 0.15)',
-          glow: 'rgba(0, 242, 254, 0.35)',
+          DEFAULT: '#00f0ff',
+          dim: 'rgba(0, 240, 255, 0.12)',
+          glow: 'rgba(0, 240, 255, 0.35)',
         },
-        // Off-white text + muted slate
+        signal: '#28C840',   // terminal "online" green
+        amber: '#f59e0b',    // sparse highlight (current role, warnings)
         cream: {
-          DEFAULT: '#f8fafc',
-          dim: '#cbd5e1',
+          DEFAULT: '#ffffff',
+          dim: '#e5e7eb',
         },
         muted: {
-          DEFAULT: '#94a3b8',
-          dark: '#64748b',
+          DEFAULT: '#a1a1aa',
+          dark: '#71717a',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Syne', 'Space Grotesk', 'sans-serif'],
+        display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
         heading: ['"Space Grotesk"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
@@ -46,11 +50,10 @@ export default {
         'fade-in': 'fade-in 0.8s ease-out forwards',
         'orb-1': 'orb-1 22s ease-in-out infinite alternate',
         'orb-2': 'orb-2 26s ease-in-out infinite alternate',
-        'orb-3': 'orb-3 18s ease-in-out infinite alternate',
-        // Motion shell additions (marquee / grain)
+        // Motion shell additions (marquee)
         'marquee': 'marquee var(--marquee-duration, 30s) linear infinite',
         'marquee-reverse': 'marquee-reverse var(--marquee-duration, 30s) linear infinite',
-        'grain': 'grain 8s steps(10) infinite',
+        'blink': 'blink 1.1s step-end infinite',
       },
       keyframes: {
         'gradient-x': {
@@ -69,10 +72,6 @@ export default {
           '0%': { transform: 'translate(0, 0) scale(1)' },
           '100%': { transform: 'translate(-8%, -10%) scale(1.15)' },
         },
-        'orb-3': {
-          '0%': { transform: 'translate(0, 0) scale(1)' },
-          '100%': { transform: 'translate(-12%, 6%) scale(0.95)' },
-        },
         marquee: {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
@@ -81,22 +80,14 @@ export default {
           from: { transform: 'translateX(-50%)' },
           to: { transform: 'translateX(0)' },
         },
-        grain: {
-          '0%, 100%': { transform: 'translate(0, 0)' },
-          '10%': { transform: 'translate(-5%, -10%)' },
-          '20%': { transform: 'translate(-15%, 5%)' },
-          '30%': { transform: 'translate(7%, -25%)' },
-          '40%': { transform: 'translate(-5%, 25%)' },
-          '50%': { transform: 'translate(-15%, 10%)' },
-          '60%': { transform: 'translate(15%, 0%)' },
-          '70%': { transform: 'translate(0%, 15%)' },
-          '80%': { transform: 'translate(3%, 35%)' },
-          '90%': { transform: 'translate(-10%, 10%)' },
+        blink: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0' },
         },
       },
       boxShadow: {
-        'glow': '0 0 24px -4px rgba(232, 161, 92, 0.28)',
-        'glow-sm': '0 0 12px -2px rgba(232, 161, 92, 0.2)',
+        'glow': '0 0 24px -4px rgba(0, 240, 255, 0.28)',
+        'glow-sm': '0 0 12px -2px rgba(0, 240, 255, 0.2)',
       },
     },
   },

@@ -1,19 +1,19 @@
 import { memo } from "react";
 import { AmbientGlow } from "./AmbientGlow";
 import { CustomCursor } from "./CustomCursor";
-import { ShaderBackground } from "./ShaderBackground";
-import { Grain } from "../motion/Grain";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
+/**
+ * Atmosphere — background layers for the whole page.
+ * Onyx void + restrained cyan bloom + custom cursor.
+ * (Grain overlay and shader nebula removed — crisp render, terminal-clean.)
+ */
 export const Atmosphere = memo(function Atmosphere() {
   const reducedMotion = useReducedMotion();
 
   return (
     <>
-      <ShaderBackground reducedMotion={reducedMotion} />
       <AmbientGlow reducedMotion={reducedMotion} />
-      {/* Cinematic film grain over the whole experience */}
-      <Grain opacity={0.045} />
       <CustomCursor />
     </>
   );

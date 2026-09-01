@@ -7,14 +7,7 @@ import {
   type Variants,
 } from "framer-motion";
 import { useEffect, useRef } from "react";
-import {
-  Code2,
-  Users,
-  Zap,
-  Briefcase,
-  Layers,
-  MapPin,
-} from "lucide-react";
+import { MapPin } from "lucide-react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { SectionHeading } from "./sections/SectionHeading";
 import { WordReveal } from "./sections/WordReveal";
@@ -22,85 +15,67 @@ import { Reveal } from "./sections/Reveal";
 import { Magnetic } from "./sections/Magnetic";
 import { SpotlightCard } from "./SpotlightCard";
 
-interface AnimatedCounterProps {
-  value: string;
-  suffix?: string;
-}
-
-const AnimatedCounter = ({ value, suffix = "" }: AnimatedCounterProps) => {
+const AnimatedCounter = ({ value, suffix = "" }: { value: string; suffix?: string }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
   const numericValue = parseInt(value.replace(/\D/g, ""), 10) || 0;
 
-  const motionValue = useSpring(0, {
-    duration: 2000,
-    bounce: 0,
-  });
+  const motionValue = useSpring(0, { duration: 2000, bounce: 0 });
   const rounded = useTransform(motionValue, (latest) => Math.round(latest));
 
   useEffect(() => {
-    if (isInView) {
-      motionValue.set(numericValue);
-    }
+    if (isInView) motionValue.set(numericValue);
   }, [isInView, numericValue, motionValue]);
 
   return (
     <span ref={ref} className="tabular-nums">
       <motion.span>{rounded}</motion.span>
-      {suffix && <span className="text-cyan-400">{suffix}</span>}
+      {suffix && <span className="text-accent">{suffix}</span>}
     </span>
   );
 };
 
 const stats = [
-  { icon: Briefcase, label: "Years Experience", value: "4+", suffix: "+" },
-  { icon: Layers, label: "Projects Delivered", value: "50+", suffix: "+" },
-  { icon: Code2, label: "Technologies", value: "15+", suffix: "+" },
-  { icon: Users, label: "Agencies Co-Founded", value: "2", suffix: "" },
+  { label: "yrs_experience", value: "4", suffix: "+" },
+  { label: "projects_shipped", value: "50", suffix: "+" },
+  { label: "tech_mastered", value: "15", suffix: "+" },
+  { label: "agencies_founded", value: "2", suffix: "" },
 ];
 
 const skills = [
-  { name: "Engineering", icon: Code2 },
-  { name: "AI Automation", icon: Zap },
-  { name: "Creative Direction", icon: Layers },
-  { name: "Founder Leadership", icon: Users },
+  "engineering",
+  "ai_automation",
+  "creative_direction",
+  "founder_leadership",
 ];
 
-/* Staggered entrance for the skill pills */
+/* Staggered entrance for the mono skill tokens */
 const pillList: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.07, delayChildren: 0.15 } },
 };
 const pillItem: Variants = {
-  hidden: { opacity: 0, y: 14, scale: 0.94, filter: "blur(4px)" },
+  hidden: { opacity: 0, y: 14, scale: 0.94 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    filter: "blur(0px)",
     transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
   },
 };
-
-const pillClass =
-  "pill gap-2.5 py-2.5 cursor-default transition-all duration-300 hover:bg-cyan-500/10 hover:border-cyan-400/40 hover:text-cyan-300 hover:shadow-[0_0_15px_rgba(0,242,254,0.2)]";
 
 const About = () => {
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
 
-  /* Section-wide scroll progress drives all parallax layers */
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
   });
 
-  /* Parallax: story text drifts gently, identity card travels further,
-     ambient glow lags behind — classic multi-speed depth. */
   const textY = useTransform(scrollYProgress, [0, 1], [48, -32]);
   const cardY = useTransform(scrollYProgress, [0, 1], [110, -70]);
   const statsY = useTransform(scrollYProgress, [0, 1], [30, -20]);
-  const glowY = useTransform(scrollYProgress, [0, 1], [-90, 90]);
 
   return (
     <section
@@ -108,26 +83,24 @@ const About = () => {
       ref={sectionRef}
       className="section-padding relative overflow-hidden"
     >
-      {/* Ambient cyan/violet glow */}
-      <motion.div
-        style={reduced ? undefined : { y: glowY }}
-        className="absolute top-[15%] left-0 w-[40%] h-[60%] rounded-full bg-cyan-500/10 blur-[140px] pointer-events-none"
-      />
+      {/* faint cyan glow */}
+      <div className="absolute top-[15%] left-0 w-[36%] h-[55%] rounded-full bg-accent/[0.04] blur-[140px] pointer-events-none" />
 
       <div className="container-main relative">
         <SectionHeading
-          kicker="About Me"
+          index="01"
+          kicker="About"
           title={
             <>
               From the Himalayas{" "}
-              <span className="text-gradient-cyber">to the world.</span>
+              <span className="text-accent">to the world.</span>
             </>
           }
         />
 
         {/* Story — two columns with differential parallax */}
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-20 md:mb-28">
-          {/* Text column — scroll-linked word-by-word reveal */}
+          {/* Text column */}
           <motion.div
             style={reduced ? undefined : { y: textY }}
             className="lg:col-span-7"
@@ -140,92 +113,85 @@ const About = () => {
             <WordReveal
               text="Scaling a brand takes more than code. It takes visibility and efficiency. That's why I built Everlabs as a one-stop growth partner: robust engineering, AI-powered automation, and cinematic creative direction — all under one roof."
               accentWords={["engineering", "automation", "cinematic"]}
-              className="text-lg md:text-2xl leading-relaxed text-slate-400"
+              className="text-lg md:text-2xl leading-relaxed text-zinc-400"
             />
           </motion.div>
 
-          {/* Visual column — identity card on a faster parallax layer */}
+          {/* Identity card — terminal styled, faster parallax layer */}
           <motion.div
             style={reduced ? undefined : { y: cardY }}
             className="lg:col-span-5"
           >
             <Reveal delay={0.15} y={32}>
-              <SpotlightCard className="p-7 md:p-9 border-cyan-500/20">
-                {/* Slow orbiting dashed ring — pure decoration */}
-                {!reduced && (
-                  <motion.div
-                    aria-hidden
-                    animate={{ rotate: 360 }}
-                    transition={{
-                      duration: 45,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                    className="absolute -top-20 -right-20 w-56 h-56 rounded-full border border-dashed border-cyan-400/20 pointer-events-none"
-                  />
-                )}
-
-                <p className="font-display text-6xl md:text-7xl font-bold leading-none mb-6 select-none text-gradient-cyber">
-                  SS
-                </p>
-                <p className="text-xl font-bold text-white">
-                  Samnan Siddique
-                </p>
-                <p className="text-sm text-slate-400 mt-1">
-                  Co-Founder &amp; Managing Director
-                </p>
-                <p className="text-sm font-semibold text-cyan-400">Everlabs Global</p>
-
-                <div className="h-px w-full bg-gradient-to-r from-cyan-400/40 via-violet-500/40 to-transparent my-6" />
-
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-400/20">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <span className="text-sm text-slate-300">
-                    Based in Nepal, working worldwide
+              <div className="rounded-lg border border-white/[0.08] bg-onyx-soft/90 backdrop-blur-md overflow-hidden">
+                {/* window chrome */}
+                <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/[0.06]">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
+                  <span className="ml-2 font-mono text-[10px] text-muted-dark">
+                    ~/identity.json
                   </span>
                 </div>
-              </SpotlightCard>
+
+                <div className="p-7 md:p-8 font-mono">
+                  <p className="text-5xl md:text-6xl font-bold leading-none mb-6 select-none text-white">
+                    SS<span className="text-accent">_</span>
+                  </p>
+                  <p className="text-lg font-semibold text-white">
+                    Samnan Siddique
+                  </p>
+                  <p className="text-sm text-zinc-400 mt-1">
+                    Co-Founder &amp; Managing Director
+                  </p>
+                  <p className="text-sm text-accent">Everlabs Global</p>
+
+                  <div className="h-px w-full bg-white/[0.08] my-6" />
+
+                  <div className="flex items-center gap-3 text-sm">
+                    <MapPin className="w-4 h-4 text-accent shrink-0" />
+                    <span className="text-zinc-400">
+                      Nepal <span className="text-muted-dark">//</span> working
+                      worldwide
+                    </span>
+                  </div>
+                </div>
+              </div>
             </Reveal>
           </motion.div>
         </div>
 
-        {/* Stats row — count-up on view, spotlight hover, gentle parallax */}
+        {/* Stats row — mono stat tiles */}
         <motion.div
           style={reduced ? undefined : { y: statsY }}
           className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6"
         >
-          {stats.map(({ icon: Icon, label, value, suffix }, i) => (
+          {stats.map(({ label, value, suffix }, i) => (
             <Reveal key={label} delay={i * 0.08} y={24} className="h-full">
-              <SpotlightCard className="h-full p-6 md:p-8 flex flex-col justify-between gap-6 group border-white/10 hover:border-cyan-400/40">
-                <div className="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                  <Icon className="w-5 h-5 text-cyan-400" />
-                </div>
-                <div>
-                  <p className="text-3xl md:text-4xl font-bold text-white mb-1">
-                    <AnimatedCounter value={value} suffix={suffix} />
-                  </p>
-                  <p className="text-sm text-slate-400">{label}</p>
-                </div>
+              <SpotlightCard className="h-full p-6 md:p-7 group border-white/[0.08] hover:border-accent/30">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-muted-dark mb-4">
+                  <span className="text-accent">›</span> {label}
+                </p>
+                <p className="font-heading text-4xl md:text-5xl font-bold text-white">
+                  <AnimatedCounter value={value} suffix={suffix} />
+                </p>
               </SpotlightCard>
             </Reveal>
           ))}
         </motion.div>
 
-        {/* Core strengths — spotlight card with magnetic, staggered pills */}
+        {/* Core strengths — mono tokens */}
         <Reveal delay={0.15} y={24}>
-          <SpotlightCard className="p-6 md:p-8 border-white/10">
-            <h3 className="text-lg font-bold text-white mb-5 relative">
-              Core strengths
+          <SpotlightCard className="p-6 md:p-8 border-white/[0.08]">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-muted-dark mb-5">
+              <span className="text-accent">$</span> ls ~/strengths
             </h3>
             {reduced ? (
-              <div className="flex flex-wrap gap-3 relative">
-                {skills.map(({ name, icon: Icon }) => (
-                  <div key={name} className={pillClass}>
-                    <Icon className="w-4 h-4 text-cyan-400" />
-                    {name}
-                  </div>
+              <div className="flex flex-wrap gap-3">
+                {skills.map((name) => (
+                  <span key={name} className="pill">
+                    <span className="text-accent">›</span> {name}
+                  </span>
                 ))}
               </div>
             ) : (
@@ -234,17 +200,16 @@ const About = () => {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, margin: "-60px" }}
-                className="flex flex-wrap gap-3 relative"
+                className="flex flex-wrap gap-3"
               >
-                {skills.map(({ name, icon: Icon }) => (
+                {skills.map((name) => (
                   <Magnetic key={name} strength={0.25}>
                     <motion.div
                       variants={pillItem}
                       whileHover={{ y: -3 }}
-                      className={pillClass}
+                      className="pill cursor-default"
                     >
-                      <Icon className="w-4 h-4 text-cyan-400" />
-                      {name}
+                      <span className="text-accent">›</span> {name}
                     </motion.div>
                   </Magnetic>
                 ))}

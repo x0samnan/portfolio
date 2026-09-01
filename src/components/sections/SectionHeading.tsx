@@ -4,6 +4,8 @@ import { Reveal } from "./Reveal";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 
 interface SectionHeadingProps {
+  /** Section number, e.g. "01" — renders as `[ 01 — KICKER ]`. */
+  index?: string;
   kicker: string;
   title: ReactNode;
   className?: string;
@@ -21,8 +23,9 @@ interface SectionHeadingProps {
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-/** Consistent section header: kicker, display title, accent rule. */
+/** Consistent terminal-flavored section header: marker, display title, rule. */
 export function SectionHeading({
+  index,
   kicker,
   title,
   className = "",
@@ -35,8 +38,10 @@ export function SectionHeading({
 
   return (
     <Reveal className={`max-w-2xl mb-16 md:mb-20 ${className}`}>
-      <span className="text-xs font-medium uppercase tracking-widest text-accent mb-4 block">
-        {kicker}
+      <span className="section-marker font-mono">
+        <span className="text-muted-dark">[</span>{" "}
+        <span className="text-accent">{index ? `${index} — ` : ""}{kicker.toUpperCase()}</span>{" "}
+        <span className="text-muted-dark">]</span>
       </span>
       {canWordReveal ? (
         <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-white mb-6 flex flex-wrap gap-x-[0.28em] overflow-hidden">
@@ -55,7 +60,7 @@ export function SectionHeading({
           ))}
         </h2>
       ) : (
-        <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-white mb-6">
+        <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tight text-white mb-6">
           {title}
         </h2>
       )}

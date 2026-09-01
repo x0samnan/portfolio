@@ -1,29 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Ultra-dark obsidian void base */
-  --bg: #07090e;
-  --bg-soft: #0e111a;
-  --surface: #141724;
-  --surface-hover: #1c2236;
-  
-  /* Vibrant Electric Accents: Cyan, Violet, Neon Lime */
-  --accent: #00f2fe;
-  --accent-secondary: #7928ca;
-  --accent-lime: #38ef7d;
-  --accent-soft: #4facfe;
-  --accent-dim: rgba(0, 242, 254, 0.15);
-  --accent-glow: rgba(0, 242, 254, 0.35);
-  --accent-violet-glow: rgba(121, 40, 202, 0.35);
+  /* Onyx Cyber System base */
+  --bg: #030303;
+  --bg-soft: #09090b;
+  --surface: #121212;
+  --surface-hover: #18181b;
 
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --border: rgba(248, 250, 252, 0.1);
-  --glass-border: rgba(0, 242, 254, 0.2);
+  /* Single electric accent + terminal signal green */
+  --accent: #00f0ff;
+  --signal: #28C840;
+  --accent-dim: rgba(0, 240, 255, 0.12);
+  --accent-glow: rgba(0, 240, 255, 0.35);
+
+  --text: #ffffff;
+  --muted: #a1a1aa;
+  --muted-dark: #71717a;
+  --border: rgba(255, 255, 255, 0.08);
 }
 
 html {
@@ -54,8 +51,8 @@ body {
 }
 
 ::selection {
-  background-color: rgba(0, 242, 254, 0.25);
-  color: #00f2fe;
+  background-color: rgba(0, 240, 255, 0.25);
+  color: #00f0ff;
 }
 
 ::-webkit-scrollbar {
@@ -67,12 +64,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #00f2fe, #7928ca);
+  background: #27272a;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00f2fe;
+  background: #00f0ff;
 }
 
 @layer components {
@@ -85,25 +82,47 @@ body {
   }
 
   .card {
-    @apply bg-surface/80 backdrop-blur-xl border border-white/10 rounded-2xl p-6 md:p-8 relative overflow-hidden transition-all duration-300;
+    @apply bg-surface/90 border border-white/[0.08] rounded-xl p-6 md:p-8 relative overflow-hidden transition-all duration-300;
   }
 
   .card-hover {
-    @apply hover:border-cyan-400/40 hover:bg-surface-hover/90 hover:shadow-[0_0_30px_rgba(0,242,254,0.15)];
+    @apply hover:border-accent/30 hover:bg-surface-hover hover:shadow-[0_0_30px_rgba(0,240,255,0.08)];
   }
 
-  .text-gradient {
-    @apply bg-gradient-to-r from-white via-cyan-200 to-cyan-400 bg-clip-text text-transparent;
+  /* Terminal section marker: [ 01 — ABOUT ] */
+  .section-marker {
+    @apply font-mono text-xs md:text-sm text-accent tracking-widest mb-4 block;
   }
 
-  .text-gradient-cyber {
-    @apply bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent;
+  /* Terminal window chrome — traffic lights */
+  .terminal-dots {
+    @apply inline-flex items-center gap-1.5;
+  }
+  .terminal-dots span {
+    @apply block w-2.5 h-2.5 rounded-full;
   }
 
   .pill {
-    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium
-           bg-white/[0.04] border border-white/10 text-slate-300
-           transition-all duration-300 hover:text-cyan-300 hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:shadow-[0_0_15px_rgba(0,242,254,0.2)];
+    @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-mono
+           bg-white/[0.03] border border-white/[0.08] text-zinc-400
+           transition-all duration-300 hover:text-accent hover:border-accent/40 hover:bg-accent-dim;
+  }
+
+  /* Primary terminal action button */
+  .btn-terminal {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-md font-mono text-sm font-semibold
+           bg-accent text-onyx transition-all duration-300
+           hover:shadow-[0_0_30px_rgba(0,240,255,0.35)] hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-md font-mono text-sm
+           bg-white/[0.03] border border-white/[0.08] text-white transition-all duration-300
+           hover:bg-white/[0.06] hover:border-accent/30 hover:text-accent;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-white via-zinc-300 to-zinc-500 bg-clip-text text-transparent;
   }
 }
 
@@ -113,39 +132,28 @@ body {
   cursor: none !important;
 }
 
-/* --- Creative Designer Cyber Additions --- */
+/* Hollow outline display text */
 @layer components {
-  /* Cyber Frosted Glass Surface */
-  .glass {
-    @apply bg-slate-950/40 border border-white/10 backdrop-blur-md shadow-2xl;
-  }
-
-  .glass-cyber {
-    @apply bg-slate-900/40 border border-cyan-500/20 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
-  }
-
-  /* Hollow outline display text */
   .text-stroke {
-    -webkit-text-stroke: 1px rgba(248, 250, 252, 0.3);
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
     color: transparent;
   }
 
   .text-stroke-accent {
-    -webkit-text-stroke: 1px rgba(0, 242, 254, 0.6);
-    color: transparent;
-  }
-
-  .text-stroke-violet {
-    -webkit-text-stroke: 1px rgba(168, 85, 247, 0.6);
+    -webkit-text-stroke: 1px rgba(0, 240, 255, 0.55);
     color: transparent;
   }
 
   .glow-cyan {
-    box-shadow: 0 0 35px -5px rgba(0, 242, 254, 0.4);
+    box-shadow: 0 0 35px -5px rgba(0, 240, 255, 0.35);
   }
 
-  .glow-violet {
-    box-shadow: 0 0 35px -5px rgba(121, 40, 202, 0.4);
+  /* Faint blueprint grid, used sparingly */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 }
 
@@ -157,8 +165,7 @@ body {
 
   .animate-marquee,
   .animate-marquee-reverse,
-  .animate-grain {
+  .animate-blink {
     animation: none !important;
   }
 }
-

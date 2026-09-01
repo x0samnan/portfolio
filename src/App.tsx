@@ -8,7 +8,7 @@ import ResumePage from "./components/ResumePage";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import { Atmosphere } from "./components/Atmosphere";
-import { ScrollScene } from "./components/ScrollScene";
+import { TerminalCoreScene } from "./components/TerminalCoreScene";
 import { ScrollProgress } from "./components/ScrollProgress";
 import { SmoothScroll } from "./motion/SmoothScroll";
 
@@ -18,7 +18,7 @@ function App() {
       <div className="relative min-h-screen bg-bg text-white selection:bg-accent-dim selection:text-accent">
         <Preloader />
         <Atmosphere />
-        <ScrollScene />
+        <TerminalCoreScene />
         <ScrollProgress />
 
         <Navbar />

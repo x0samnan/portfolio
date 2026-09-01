@@ -17,7 +17,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden
-      className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-gradient-to-r from-accent-soft via-accent to-[#f0c08a] shadow-glow"
+      className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-gradient-to-r from-accent/40 via-accent to-accent shadow-glow-sm"
       style={{ scaleX }}
     />
   );

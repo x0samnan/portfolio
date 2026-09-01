@@ -3,11 +3,10 @@
  * ----------------------------------------
  * Other builders should import from here:
  *
- *   import { SmoothScroll, CursorFX, Grain, Reveal } from "../motion";
+ *   import { SmoothScroll, CursorFX, Reveal } from "../motion";
  *
  * - SmoothScroll : lenis smooth scrolling + GSAP ScrollTrigger sync (App-level)
  * - CursorFX     : custom dot + trailing-ring cursor w/ hover labels (App-level)
- * - Grain        : animated film-grain overlay (mounted via Atmosphere)
  * - Reveal       : scroll-reveal wrapper — variants: "blur-fade" (default),
  *                  "mask-up", "scale-in", "fade" + direction/delay/y props
  *
@@ -20,6 +19,5 @@
  */
 export { SmoothScroll } from "./SmoothScroll";
 export { CursorFX } from "./CursorFX";
-export { Grain } from "./Grain";
 export { Reveal } from "./Reveal";
 export type { RevealProps, RevealVariant, RevealDirection } from "./Reveal";

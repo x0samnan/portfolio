@@ -1,12 +1,13 @@
 /**
- * Navbar — liquid-glass top bar
- * -----------------------------
+ * Navbar — terminal top bar
+ * -------------------------
  * - Slides in once the preloader lifts (listens for the "preloader:done"
  *   window event; falls back to a timer when no preloader is mounted).
  * - Hides on scroll down, reappears on scroll up; gains backdrop-blur +
- *   hairline border after scrolling (liquid-glass feel).
- * - Active-section pill glides between links (framer-motion layoutId).
- * - Links + logo use the MagneticButton primitive for magnetic hover.
+ *   hairline border after scrolling.
+ * - Logo rendered as a mono prompt: `samnan --home`.
+ * - Active section tracked with mono `01–06` numbering; the active pill
+ *   glides between links (framer-motion layoutId).
  * - Mobile menu is a full-screen overlay with staggered link reveal.
  * Degrades gracefully: no hide/show, magnets, or stagger for
  * reduced-motion users (MagneticButton also self-disables on touch).
@@ -24,7 +25,6 @@ import MagneticButton from "./MagneticButton";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
 const menuItems = [
-  { label: "Home", id: "home" },
   { label: "About", id: "about" },
   { label: "Experience", id: "experience" },
   { label: "Academics", id: "academics" },
@@ -98,6 +98,10 @@ const Navbar = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const scrollPosition = window.scrollY + window.innerHeight / 3;
+        if (scrollPosition < window.innerHeight * 0.6) {
+          setActiveItem("home");
+          return;
+        }
         for (let i = menuItems.length - 1; i >= 0; i--) {
           const el = document.getElementById(menuItems[i].id);
           if (el && scrollPosition >= el.offsetTop) {
@@ -158,14 +162,14 @@ const Navbar = () => {
         transition={{ duration: reduced ? 0 : 0.5, ease: EASE }}
         className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-500 ${
           scrolled || isOpen
-            ? "bg-bg/70 backdrop-blur-xl border-b border-cream/[0.06] shadow-[0_8px_32px_-16px_rgba(0,0,0,0.6)]"
+            ? "bg-onyx/80 backdrop-blur-xl border-b border-white/[0.06] shadow-[0_8px_32px_-16px_rgba(0,0,0,0.8)]"
             : "bg-transparent border-b border-transparent"
         }`}
       >
-        {/* hairline accent that fades in once scrolled */}
+        {/* hairline cyan accent that fades in once scrolled */}
         <span
           aria-hidden
-          className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent transition-opacity duration-500 ${
+          className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent transition-opacity duration-500 ${
             scrolled ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -176,38 +180,44 @@ const Navbar = () => {
               scrolled ? "h-14 md:h-16" : "h-16 md:h-20"
             }`}
           >
-            {/* Logo */}
+            {/* Logo — mono prompt */}
             <MagneticButton
               onClick={() => handleNavClick("home")}
               strength={0.3}
               ariaLabel="Back to top"
-              className="font-display text-lg md:text-xl font-bold tracking-tight text-white hover:text-cyan-300 transition-colors"
+              className="font-mono text-sm md:text-base font-semibold tracking-tight text-white hover:text-accent transition-colors"
             >
-              Samnan<span className="text-cyan-400">.</span>
+              <span className="text-muted-dark mr-1">$</span>
+              samnan<span className="text-accent">_</span>
             </MagneticButton>
 
-            {/* Desktop Menu */}
+            {/* Desktop Menu — mono numbered links */}
             <div className="hidden md:flex items-center gap-1">
-              {menuItems.map((item) => {
+              {menuItems.map((item, i) => {
                 const active = activeItem === item.id;
                 return (
                   <MagneticButton
                     key={item.id}
                     onClick={() => handleNavClick(item.id)}
                     strength={0.25}
-                    className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-full ${
-                      active ? "text-cyan-300" : "text-slate-400 hover:text-white"
+                    className={`relative px-3.5 py-2 font-mono text-[13px] transition-colors duration-300 rounded-md ${
+                      active ? "text-accent" : "text-zinc-400 hover:text-white"
                     }`}
                   >
-                    <span className="relative z-10">{item.label}</span>
+                    <span className="relative z-10 flex items-center gap-1.5">
+                      <span className="text-[10px] text-muted-dark tabular-nums">
+                        0{i + 1}
+                      </span>
+                      {item.label}
+                    </span>
                     {active &&
                       (reduced ? (
-                        <span className="absolute inset-0 rounded-full bg-cyan-500/10 border border-cyan-400/30" />
+                        <span className="absolute inset-0 rounded-md bg-accent-dim border border-accent/30" />
                       ) : (
                         <motion.span
                           layoutId="nav-active-pill"
                           transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-cyan-500/10 border border-cyan-400/30 shadow-[0_0_15px_rgba(0,242,254,0.2)]"
+                          className="absolute inset-0 rounded-md bg-accent-dim border border-accent/30"
                         />
                       ))}
                   </MagneticButton>
@@ -218,7 +228,7 @@ const Navbar = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen((v) => !v)}
-              className="md:hidden relative p-2 text-muted hover:text-cream transition-colors"
+              className="md:hidden relative p-2 text-muted hover:text-white transition-colors"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
             >
@@ -247,9 +257,12 @@ const Navbar = () => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed inset-0 z-40 md:hidden bg-bg/95 backdrop-blur-2xl"
+            className="fixed inset-0 z-40 md:hidden bg-onyx/95 backdrop-blur-2xl"
           >
             <div className="container-main flex h-full flex-col justify-center pt-16">
+              <p className="font-mono text-xs text-muted-dark mb-8">
+                <span className="text-accent">$</span> ls ~/sections
+              </p>
               <nav className="space-y-1">
                 {menuItems.map((item, i) => {
                   const active = activeItem === item.id;
@@ -259,20 +272,20 @@ const Navbar = () => {
                         variants={itemVariants}
                         onClick={() => handleNavClick(item.id)}
                         className={`group flex w-full items-baseline gap-4 py-2 text-left ${
-                          active ? "text-accent" : "text-cream"
+                          active ? "text-accent" : "text-white"
                         }`}
                       >
-                        <span className="font-mono text-xs text-muted tabular-nums">
+                        <span className="font-mono text-xs text-muted-dark tabular-nums">
                           0{i + 1}
                         </span>
-                        <span className="font-display text-4xl font-light tracking-tight transition-colors group-hover:text-accent">
+                        <span className="font-heading text-4xl font-semibold tracking-tight transition-colors group-hover:text-accent">
                           {item.label}
                         </span>
                         <ArrowUpRight
                           className={`ml-auto w-5 h-5 transition-all duration-300 ${
                             active
                               ? "text-accent opacity-100"
-                              : "text-muted opacity-0 group-hover:opacity-100 group-hover:text-accent"
+                              : "text-muted-dark opacity-0 group-hover:opacity-100 group-hover:text-accent"
                           }`}
                         />
                       </motion.button>
@@ -283,7 +296,7 @@ const Navbar = () => {
 
               <motion.p
                 variants={itemVariants}
-                className="mt-12 font-mono text-[10px] uppercase tracking-[0.3em] text-muted"
+                className="mt-12 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-dark"
               >
                 Kathmandu, Nepal — Available worldwide
               </motion.p>

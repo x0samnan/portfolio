@@ -155,7 +155,7 @@ export const CustomCursor = memo(function CustomCursor() {
         style={{ x: springX, y: springY }}
       >
         <motion.div
-          className="-translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_15px_rgba(0,242,254,0.8)]"
+          className="-translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-accent shadow-[0_0_15px_rgba(0,240,255,0.8)]"
           animate={{
             scale: hovered ? 2.2 : 1,
             opacity: clicking ? 0.7 : 1,
@@ -170,7 +170,7 @@ export const CustomCursor = memo(function CustomCursor() {
         style={{ x: trailX, y: trailY }}
       >
         <motion.div
-          className="-translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-cyan-400/60 shadow-[0_0_8px_rgba(0,242,254,0.5)]"
+          className="-translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-accent/60 shadow-[0_0_8px_rgba(0,240,255,0.5)]"
           animate={{
             scale: hovered ? 0.6 : 1,
             opacity: hovered ? 0.4 : 0.8,
@@ -184,7 +184,7 @@ export const CustomCursor = memo(function CustomCursor() {
         style={{ x: springX, y: springY }}
       >
         <motion.div
-          className="-translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-cyan-400/50 shadow-[0_0_20px_rgba(0,242,254,0.3)]"
+          className="-translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-accent/50 shadow-[0_0_20px_rgba(0,240,255,0.3)]"
           animate={{
             scale: hovered ? 1.6 : 1,
             opacity: hovered ? 0.6 : 0,

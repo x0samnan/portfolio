@@ -2,13 +2,14 @@
  * Marquee — infinite marquee strip
  * --------------------------------
  * Seamless horizontal marquee for text strips, skill lists, or accent
- * dividers. Duplicates its content and translates it with the
- * `animate-marquee` keyframes (see tailwind.config.js), so the loop is
- * seamless. Pauses on hover by default; respects reduced motion.
+ * dividers. Content is repeated enough to always overflow the container
+ * and translated with the `animate-marquee` keyframes (see
+ * tailwind.config.js), so the loop is seamless at any viewport width.
+ * Respects reduced motion.
  *
  * Usage:
  *   <Marquee items={["React", "TypeScript", "Three.js"]} />
- *   <Marquee duration={40} reverse separator="✦" items={[...]} />
+ *   <Marquee duration={40} reverse separator="/" items={[...]} />
  *   <Marquee>…custom children…</Marquee>
  */
 import type { ReactNode } from "react";
@@ -22,11 +23,19 @@ interface MarqueeProps {
   duration?: number;
   /** Scroll right-to-left instead of left-to-right. */
   reverse?: boolean;
-  /** Separator glyph between items. Default "•". */
+  /** Separator glyph between items. Default "/". */
   separator?: string;
-  /** Pause animation on hover. Default true. */
+  /** Pause animation on hover. Default false. */
   pauseOnHover?: boolean;
   className?: string;
+}
+
+/** Repeat the items until there are enough to overflow any viewport. */
+function fillItems(items: string[]): string[] {
+  const out = [...items];
+  // ~6 repeats covers ultra-wide screens for typical short lists
+  while (out.length < items.length * 6) out.push(...items);
+  return out;
 }
 
 export default function Marquee({
@@ -34,22 +43,23 @@ export default function Marquee({
   children,
   duration = 30,
   reverse = false,
-  separator = "•",
-  pauseOnHover = true,
+  separator = "/",
+  pauseOnHover = false,
   className = "",
 }: MarqueeProps) {
-  const content = children ?? (
-    <>
-      {(items ?? []).map((item, i) => (
+  const row =
+    children === undefined ? (
+      fillItems(items ?? []).map((item, i) => (
         <span key={i} className="flex shrink-0 items-center">
           <span className="whitespace-nowrap">{item}</span>
           <span className="mx-6 text-accent/60" aria-hidden>
             {separator}
           </span>
         </span>
-      ))}
-    </>
-  );
+      ))
+    ) : (
+      children
+    );
 
   return (
     <div
@@ -57,14 +67,14 @@ export default function Marquee({
       aria-hidden={children === undefined}
     >
       <div
-        className={`flex shrink-0 items-center ${
+        className={`flex w-max shrink-0 items-center ${
           reverse ? "animate-marquee-reverse" : "animate-marquee"
         } ${pauseOnHover ? "group-hover:[animation-play-state:paused]" : ""}`}
         style={{ ["--marquee-duration" as string]: `${duration}s` }}
       >
-        <div className="flex shrink-0 items-center">{content}</div>
+        <div className="flex shrink-0 items-center">{row}</div>
         <div className="flex shrink-0 items-center" aria-hidden>
-          {content}
+          {row}
         </div>
       </div>
     </div>

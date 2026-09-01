@@ -1,11 +1,5 @@
 import { motion, type Variants } from "framer-motion";
-import {
-  Briefcase,
-  Calendar,
-  ArrowUpRight,
-  Target,
-  Users,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useRef, useState, type MouseEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -24,9 +18,9 @@ const experiences = [
     description:
       "Co-founded a tech and creative agency helping fashion startups scale into global brands. Lead engineering, automation, and creative strategy across client projects.",
     achievements: [
-      { text: "Built a one-stop growth partner for fashion founders", icon: Target },
-      { text: "Delivered 50+ projects spanning web, automation, and video", icon: ArrowUpRight },
-      { text: "Scaled a remote-native team across engineering and creative", icon: Users },
+      "Built a one-stop growth partner for fashion founders",
+      "Delivered 50+ projects spanning web, automation, and video",
+      "Scaled a remote-native team across engineering and creative",
     ],
     tech: ["Next.js", "React", "Node.js", "AI Automation", "AWS", "Tailwind CSS"],
   },
@@ -37,9 +31,9 @@ const experiences = [
     description:
       "Ran operations and delivery for a remote digital agency, overseeing client projects, team workflows, and product execution.",
     achievements: [
-      { text: "Co-founded and scaled agency operations for 2 years", icon: Target },
-      { text: "Managed end-to-end project delivery and client relationships", icon: ArrowUpRight },
-      { text: "Built systems and workflows that enabled remote async collaboration", icon: Users },
+      "Co-founded and scaled agency operations for 2 years",
+      "Managed end-to-end project delivery and client relationships",
+      "Built systems and workflows that enabled remote async collaboration",
     ],
     tech: ["React", "Node.js", "MongoDB", "Firebase", "Automation Tools"],
   },
@@ -50,9 +44,9 @@ const experiences = [
     description:
       "Built business solutions using React, Node.js, and AWS. Contributed to API design, frontend architecture, and cloud deployments.",
     achievements: [
-      { text: "Implemented REST APIs documented in Postman collections", icon: Target },
-      { text: "Migrated a WordPress site to a modern Next.js application", icon: ArrowUpRight },
-      { text: "Collaborated with a team of 5 developers in an agile workflow", icon: Users },
+      "Implemented REST APIs documented in Postman collections",
+      "Migrated a WordPress site to a modern Next.js application",
+      "Collaborated with a team of 5 developers in an agile workflow",
     ],
     tech: ["React", "Node.js", "Vite", "JavaScript", "Tailwind CSS", "AWS"],
   },
@@ -63,9 +57,9 @@ const experiences = [
     description:
       "Developed and maintained multiple client projects using modern web technologies across fintech, e-commerce, and internal operations.",
     achievements: [
-      { text: "Built and delivered 12 client websites and applications", icon: ArrowUpRight },
-      { text: "Improved test coverage and reduced bug regressions", icon: Target },
-      { text: "Mentored junior developers and established code review practices", icon: Users },
+      "Built and delivered 12 client websites and applications",
+      "Improved test coverage and reduced bug regressions",
+      "Mentored junior developers and established code review practices",
     ],
     tech: ["React", "Node.js", "MongoDB", "Express", "Firebase", "AWS"],
   },
@@ -126,20 +120,17 @@ const ExperienceCard = ({
       }
       whileInView={{ opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{
-        duration: 0.9,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       style={{ transformPerspective: 1200, transformOrigin: "center top" }}
     >
       <article
         ref={cardRef}
         onMouseMove={handleMove}
         onMouseLeave={() => setGlow(null)}
-        className={`group relative overflow-hidden rounded-3xl border bg-surface/90 backdrop-blur-xl p-7 md:p-10 transition-colors duration-300 ${
+        className={`group relative overflow-hidden rounded-lg border bg-onyx-soft/95 backdrop-blur-md p-7 md:p-10 transition-colors duration-300 ${
           isCurrent
-            ? "border-cyan-400/50 shadow-[0_0_30px_rgba(0,242,254,0.2)]"
-            : "border-white/10 hover:border-cyan-400/30"
+            ? "border-accent/40 shadow-[0_0_40px_-12px_rgba(0,240,255,0.15)]"
+            : "border-white/[0.08] hover:border-accent/25"
         }`}
       >
         {/* Cursor spotlight glow */}
@@ -147,7 +138,7 @@ const ExperienceCard = ({
           <div
             className="pointer-events-none absolute -inset-px z-10 transition-opacity duration-300"
             style={{
-              background: `radial-gradient(560px circle at ${glow.x}px ${glow.y}px, rgba(0,242,254,0.15), transparent 45%)`,
+              background: `radial-gradient(560px circle at ${glow.x}px ${glow.y}px, rgba(0,240,255,0.1), transparent 45%)`,
             }}
           />
         )}
@@ -155,29 +146,23 @@ const ExperienceCard = ({
         {/* Border-sheen sweep on hover */}
         {!reduced && (
           <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
-            <div className="absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-cyan-400/15 to-transparent -translate-x-[250%] transition-transform duration-[1100ms] ease-out group-hover:translate-x-[450%]" />
+            <div className="absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-accent/10 to-transparent -translate-x-[250%] transition-transform duration-[1100ms] ease-out group-hover:translate-x-[450%]" />
           </div>
         )}
 
-        {/* Giant index watermark */}
+        {/* Giant mono index watermark */}
         <span
           ref={watermarkRef}
-          className="absolute -top-6 -right-2 text-[7rem] md:text-[9rem] font-bold text-white/[0.04] select-none pointer-events-none leading-none"
+          className="absolute -top-6 -right-2 font-mono text-[7rem] md:text-[9rem] font-semibold text-white/[0.04] select-none pointer-events-none leading-none"
         >
           0{index + 1}
         </span>
 
-        {/* Cyan/Violet sheen on current role */}
-        {isCurrent && (
-          <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-violet-500/5 to-transparent pointer-events-none" />
-        )}
-
+        {/* Header strip — mono meta line */}
         <div className="relative">
-          {/* Stack line: role, company, dates */}
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-5">
             <div>
-              <div className="flex flex-wrap items-center gap-3 mb-2">
-                {/* Role title */}
+              <div className="flex flex-wrap items-center gap-3 mb-3">
                 <div className="overflow-hidden">
                   <motion.h3
                     initial={reduced ? false : { y: "115%" }}
@@ -188,51 +173,43 @@ const ExperienceCard = ({
                       delay: 0.15,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="text-2xl md:text-3xl font-bold tracking-tight text-white"
+                    className="font-heading text-2xl md:text-3xl font-bold tracking-tight text-white"
                   >
                     {exp.role}
                   </motion.h3>
                 </div>
                 {isCurrent && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-[11px] font-semibold uppercase tracking-wider text-cyan-400 shadow-[0_0_12px_rgba(0,242,254,0.3)]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                    Current
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-signal/10 border border-signal/30 text-[11px] font-mono uppercase tracking-wider text-signal">
+                    <span className="w-1.5 h-1.5 rounded-full bg-signal animate-pulse" />
+                    active
                   </span>
                 )}
               </div>
-              <div className="flex flex-wrap items-center gap-3 text-sm text-slate-400">
-                <span className="inline-flex items-center gap-1.5 text-white font-semibold">
-                  <Briefcase className="w-4 h-4 text-cyan-400" />
-                  {exp.company}
-                </span>
-                <span className="w-1 h-1 rounded-full bg-slate-600" />
-                <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 text-cyan-400" />
-                  {exp.period}
-                </span>
-              </div>
+              {/* mono meta line */}
+              <p className="font-mono text-xs md:text-sm text-zinc-400 flex flex-wrap items-center gap-2">
+                <span className="text-accent">@</span>
+                <span className="text-white">{exp.company}</span>
+                <span className="text-muted-dark">//</span>
+                <span>{exp.period}</span>
+              </p>
             </div>
           </div>
 
-          <p className="text-slate-300 leading-relaxed mb-7 max-w-2xl">
+          <p className="text-zinc-400 leading-relaxed mb-7 max-w-2xl border-l-2 border-white/[0.08] pl-4">
             {exp.description}
           </p>
 
-          <div className="space-y-3 mb-7">
-            {exp.achievements.map(({ text, icon: Icon }) => (
-              <div
-                key={text}
-                className="flex items-start gap-3 text-sm text-slate-300"
-              >
-                <div className="p-1 rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-400/20 mt-0.5 shrink-0">
-                  <Icon className="w-3.5 h-3.5" />
-                </div>
+          {/* achievements as terminal output lines */}
+          <div className="space-y-2.5 mb-7 font-mono text-[13px]">
+            {exp.achievements.map((text) => (
+              <p key={text} className="flex items-start gap-3 text-zinc-300">
+                <ArrowUpRight className="w-3.5 h-3.5 mt-0.5 text-accent shrink-0" />
                 <span>{text}</span>
-              </div>
+              </p>
             ))}
           </div>
 
-          {/* Tech tags stagger in */}
+          {/* Tech tags stagger in — mono chips */}
           <motion.div
             variants={tagContainer}
             initial={reduced ? "show" : "hidden"}
@@ -241,11 +218,7 @@ const ExperienceCard = ({
             className="flex flex-wrap gap-2"
           >
             {exp.tech.map((tech) => (
-              <motion.span
-                key={tech}
-                variants={tagItem}
-                className="px-3 py-1 text-xs font-medium rounded-full bg-white/[0.04] border border-white/10 text-slate-300 transition-all duration-300 hover:text-cyan-300 hover:border-cyan-400/40 hover:bg-cyan-500/10"
-              >
+              <motion.span key={tech} variants={tagItem} className="pill">
                 {tech}
               </motion.span>
             ))}
@@ -291,23 +264,30 @@ const Experience = () => {
 
       // As the next card scrolls up to cover a stacked card, the covered
       // card scales down, dims and blurs — a cinematic "deck" depth effect.
+      // Explicit fromTo keeps the filter interpolation perfectly smooth and
+      // the widened scrub range makes the transition gradual instead of snappy.
       cardRefs.current.forEach((card, i) => {
         if (!card) return;
         const nextWrap = wrapRefs.current[i + 1];
         if (!nextWrap) return;
 
-        gsap.to(card, {
-          scale: 0.92,
-          filter: "brightness(0.45) blur(3px)",
-          transformOrigin: "center top",
-          ease: "none",
-          scrollTrigger: {
-            trigger: nextWrap,
-            start: "top 85%",
-            end: "top 30%",
-            scrub: true,
-          },
-        });
+        gsap.fromTo(
+          card,
+          { scale: 1, filter: "brightness(1) blur(0px)", opacity: 1 },
+          {
+            scale: 0.88,
+            filter: "brightness(0.3) blur(10px)",
+            opacity: 0.75,
+            transformOrigin: "center top",
+            ease: "none",
+            scrollTrigger: {
+              trigger: nextWrap,
+              start: "top 95%",
+              end: "top 25%",
+              scrub: 0.6,
+            },
+          }
+        );
       });
 
       // Subtle parallax drift on the giant index watermarks.
@@ -349,16 +329,17 @@ const Experience = () => {
       id="experience"
       className="section-padding relative overflow-hidden"
     >
-      {/* Ambient warm glow */}
-      <div className="absolute top-1/3 right-0 w-[35%] h-[50%] rounded-full bg-accent/5 blur-[140px] pointer-events-none" />
+      {/* faint glow */}
+      <div className="absolute top-1/3 right-0 w-[32%] h-[45%] rounded-full bg-accent/[0.04] blur-[140px] pointer-events-none" />
 
       <div className="container-main relative">
         <SectionHeading
+          index="02"
           kicker="Experience"
           title={
             <>
               Where I&apos;ve worked{" "}
-              <span className="text-gradient">and what I&apos;ve shipped.</span>
+              <span className="text-accent">and what I&apos;ve shipped.</span>
             </>
           }
         />
@@ -369,7 +350,7 @@ const Experience = () => {
           <div className="hidden md:block absolute left-0 top-2 bottom-8 w-px bg-white/[0.08]">
             <div
               ref={lineRef}
-              className="absolute inset-0 origin-top bg-gradient-to-b from-accent via-accent to-accent/40"
+              className="absolute inset-0 origin-top bg-accent"
               style={reduced ? undefined : { transform: "scaleY(0)" }}
             />
           </div>
@@ -402,8 +383,8 @@ const Experience = () => {
                     <span
                       className={`relative inline-flex h-3.5 w-3.5 rounded-full border-2 transition-all duration-500 ${
                         isActive
-                          ? "bg-accent border-accent shadow-glow scale-110"
-                          : "bg-bg border-white/25"
+                          ? "bg-accent border-accent shadow-glow-sm scale-110"
+                          : "bg-onyx border-white/25"
                       }`}
                     />
                   </span>
