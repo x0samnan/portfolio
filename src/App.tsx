@@ -1,8 +1,8 @@
 import { ArrowDown, ArrowDownToLine, ArrowUpRight, Github, Linkedin, Mail, MapPin, Plus } from 'lucide-react'
 import { training, experience } from './profile'
+import { Appearance, ExternalLink, IntroNotice, ScrollMeter, Terminal } from './Console'
 import { career, capabilities, lab, estimatorNotes, revupNotes } from './workNotes'
 
-const media = import.meta.env.BASE_URL + 'visuals/'
 
 const businessEmail = 'samnan@everlabsglobal.com'
 const resume = import.meta.env.BASE_URL + 'resume.pdf'
@@ -41,12 +41,15 @@ function App() {
   return (
     <>
       <a className="skip" href="#main-content">Skip to content</a>
-      <header id="home" className="top">
+      <IntroNotice />
+      <ScrollMeter />
+      <header id="home" className="top skin">
         <div className="frame bar">
           <a href="#home" className="wordmark" aria-label="Samnan Siddique home"><strong>SS</strong><span>Samnan Siddique</span></a>
           <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#resume">CV</a></nav>
-          <a className="contact-nav" href="#contact">Contact <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a className="contact-nav" href="#contact">Contact <ArrowDown size={14} aria-hidden="true" /></a>
         </div>
+        <div className="frame toolbar"><Appearance /></div>
       </header>
       <main id="main-content" tabIndex={-1}>
         <section className="frame hero" aria-labelledby="title">
@@ -55,25 +58,22 @@ function App() {
             <p className="eyebrow"><span aria-hidden="true"/> Software engineer / Agency co-founder</p>
             <h1 id="title">Samnan<br />Siddique</h1>
             <p className="hero-intro">I build web products and help B2B founders get an existing app ready for its first customer pilot.</p>
-            <div className="actions"><a className="btn primary" href="#work">Explore my work <ArrowDown size={16} aria-hidden="true" /></a><a className="plain" href="#resume">View CV <ArrowUpRight size={15} aria-hidden="true" /></a></div>
+            <div className="actions"><a className="btn primary" href="#work">Explore my work <ArrowDown size={16} aria-hidden="true" /></a><a className="plain" href="#resume">View CV <ArrowDown size={15} aria-hidden="true" /></a></div>
           </div>
-          <figure className="portrait">
-            <div className="portrait-frame"><img src={media + 'samnan-portrait.webp'} alt="Illustrated portrait of Samnan Siddique" width={600} height={600} fetchPriority="high" /></div>
-            <figcaption><span>Illustrated portrait</span><span>01 / Samnan</span></figcaption>
-          </figure>
+          <Terminal />
           <div className="hero-foot"><span className="location"><MapPin size={14} aria-hidden="true" /> Kathmandu, Nepal</span><span>Co-founder &amp; MD, Everlabs Global</span></div>
         </section>
 
         <section id="work" className="work">
           <div className="frame">
             <div className="section-heading"><div><h2>Selected work</h2></div><p>Explore a live product, inspect the source, or open the build notes to see how it works.</p></div>
-            <article className="featured project">
+            <article className="featured project skin">
               <div className="feature-copy">
                 <p className="project-status"><span /> Live tool · Everlabs-owned</p>
                 <h3>Project scope estimator</h3>
                 <p className="body">Select a project type and integrations to see how they change a proposed delivery scope. The output is a starting point for a scoping conversation, not a quote or schedule commitment.</p>
                 <p className="tech">React / TypeScript</p>
-                <a className="project-link" href="https://www.everlabsglobal.com/#estimator">Open live estimator <ArrowUpRight size={16} aria-hidden="true" /></a>
+                <ExternalLink className="project-link" href="https://www.everlabsglobal.com/#estimator">Open live estimator <ArrowUpRight size={16} aria-hidden="true" /></ExternalLink>
                 <BuildNotes notes={estimatorNotes} />
               </div>
               <div className="project-art scope-art" aria-hidden="true">
@@ -83,7 +83,7 @@ function App() {
 
             <article className="source-project">
               <div><p className="project-status">Public source · Revup Agency</p><h3>Revup Agency website</h3><p className="body">A public agency-site project from my time co-founding Revup. The repository shows the route structure and the GSAP interactions.</p><p className="tech">Next.js App Router / TypeScript / GSAP</p><BuildNotes notes={revupNotes} /></div>
-              <a className="project-link" href={links.github + '/x0samnan.github.io'}>Inspect source <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <ExternalLink className="project-link" href={links.github + '/x0samnan.github.io'}>Inspect source <ArrowUpRight size={16} aria-hidden="true" /></ExternalLink>
             </article>
 
             <div className="lab">
@@ -91,11 +91,11 @@ function App() {
               <div className="lab-grid">
                 {lab.map(project => <article key={project.title}>
                   <p className="tech">{project.stack}</p><h4>{project.title}</h4><p className="body">{project.description}</p>
-                  <a className="project-link" href={links.github + project.repo}>{project.action} <ArrowUpRight size={15} aria-hidden="true" /></a>
+                  <ExternalLink className="project-link" href={links.github + project.repo}>{project.action} <ArrowUpRight size={15} aria-hidden="true" /></ExternalLink>
                   <BuildNotes label="Technical notes" notes={project.notes} />
                 </article>)}
               </div>
-              <p className="colophon">This portfolio is built with React, TypeScript and Vite. <a href={links.github + '/portfolio'}>View its source <ArrowUpRight size={14} aria-hidden="true" /></a></p>
+              <p className="colophon">This portfolio is built with React, TypeScript and Vite. <ExternalLink href={links.github + '/portfolio'}>View its source <ArrowUpRight size={14} aria-hidden="true" /></ExternalLink></p>
             </div>
           </div>
         </section>
@@ -138,13 +138,12 @@ function App() {
 
         <footer id="contact" className="footer">
           <div className="frame section">
-            <div className="contact-layout">
+            <div className="contact-layout skin">
               <div>
                 <p className="eyebrow">Contact</p><h2>Let’s talk.</h2>
                 <p className="body">Tell me what you’re building and where you’re stuck.</p>
-                <div className="social"><a href={'mailto:' + businessEmail}><Mail size={16} aria-hidden="true" /> Email</a><a href={links.github}><Github size={16} aria-hidden="true" /> GitHub</a><a href={links.linkedin}><Linkedin size={16} aria-hidden="true" /> LinkedIn</a><a href={links.agency}>Everlabs Global <ArrowUpRight size={16} aria-hidden="true" /></a></div>
+                <div className="social"><a href={'mailto:' + businessEmail}><Mail size={16} aria-hidden="true" /> Email</a><ExternalLink href={links.github}><Github size={16} aria-hidden="true" /> GitHub</ExternalLink><ExternalLink href={links.linkedin}><Linkedin size={16} aria-hidden="true" /> LinkedIn</ExternalLink><ExternalLink href={links.agency}>Everlabs Global <ArrowUpRight size={16} aria-hidden="true" /></ExternalLink></div>
               </div>
-              <img className="contact-portrait" src={media + 'samnan-wink.webp'} alt="" width={192} height={192} loading="lazy" decoding="async" />
             </div>
             <div className="footer-line"><span>Samnan Siddique</span><a href="#home">Back to top ↑</a></div>
           </div>
