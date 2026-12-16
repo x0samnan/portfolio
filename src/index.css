@@ -192,3 +192,4 @@ html { scroll-padding-top: 24px; }
 
 .languages { display: flex; flex-wrap: wrap; gap: 7px 13px; color: var(--quiet); font-size: .9rem; }
 .languages strong { color: #bce4e7; font: 500 .75rem/1.8 var(--mono); }
+.colophon a { text-decoration: underline; text-underline-offset: 4px; }
