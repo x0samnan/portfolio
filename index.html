@@ -4,7 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#030303" />
+    <meta name="theme-color" content="#030303" media="(prefers-color-scheme: dark)" />
+    <script>
+      (() => {
+        let theme = 'dark', surface = 'glass';
+        try {
+          const storedTheme = localStorage.getItem('portfolio-theme');
+          const storedSurface = localStorage.getItem('portfolio-surface');
+          if (storedTheme === 'light' || storedTheme === 'dark') theme = storedTheme;
+          if (storedSurface === 'glass' || storedSurface === 'opaque') surface = storedSurface;
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.surface = surface;
+      })();
+    </script>
     <meta name="description" content="Samnan Siddique, full-stack engineer and co-founder of Everlabs Global. Selected work, experience and public résumé." />
     <link rel="canonical" href="https://www.samnan.me/" />
     <meta property="og:title" content="Samnan Siddique | Software Engineer &amp; Co-Founder" />
