@@ -1,0 +1,7 @@
+# Résumé assets are binary. Hide removed legacy CV text from routine diffs.
+*.pdf binary
+Samnan_Siddique_CV.md -diff
+create_cv.js -diff
+plan.md -diff
+samnan-resume.md -diff
+social_bios.md -diff
